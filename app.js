@@ -766,10 +766,26 @@ function projectLabels() {
   }
 }
 
+function getOverviewPreset() {
+  const isCompact = window.innerWidth <= 900 || window.innerHeight <= 540;
+  if (!isCompact) return CAMERA_PRESETS.overview;
+  const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+  if (aspect < 1) {
+    return { pos: new THREE.Vector3(0.0, 3.2, -24.0), target: new THREE.Vector3(0.0, 0.0, 0.0) };
+  }
+  // Matches the user's preferred landscape phone framing ratio: full cabin cleanly clears top bar & bottom bar
+  return { pos: new THREE.Vector3(0.2, 1.5, -11.6), target: new THREE.Vector3(0.0, 0.18, 0.0) };
+}
+
 function setCameraPreset(mode) {
   state.cameraMode = mode;
   document.querySelectorAll('.cam-btn').forEach((b) => b.classList.toggle('active', b.dataset.cam === mode));
-  if (mode !== 'chase' && CAMERA_PRESETS[mode]) {
+  if (mode === 'overview') {
+    const p = getOverviewPreset();
+    camera.position.copy(p.pos);
+    controls.target.copy(p.target);
+    controls.update();
+  } else if (mode !== 'chase' && CAMERA_PRESETS[mode]) {
     camera.position.copy(CAMERA_PRESETS[mode].pos);
     controls.target.copy(CAMERA_PRESETS[mode].target);
     controls.update();
@@ -843,9 +859,9 @@ function wireEvents() {
   // Auto-collapse telemetry drawer on compact/phone viewports and frame cabin to fit aspect ratio
   if (window.innerWidth <= 900 || window.innerHeight <= 540) {
     setPanelCollapsed(true);
-    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-    camera.position.set(aspect < 1 ? 0.0 : 0.4, aspect < 1 ? 3.2 : 2.1, aspect < 1 ? -24.0 : -9.8);
-    controls.target.set(0.0, 0.0, 0.0);
+    const p = getOverviewPreset();
+    camera.position.copy(p.pos);
+    controls.target.copy(p.target);
     controls.update();
   }
 
