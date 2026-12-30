@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kibo-RPC 3D 飛行模擬展示｜永慶高中 大數據分析課程</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="scene-container"></div>
+  <div id="labels-layer"></div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-top">
+        <span class="badge">永慶高中｜大數據分析課程</span>
+        <button id="btn-remark" class="remark-trigger" type="button" aria-haspopup="dialog" aria-controls="remark-modal">
+          ⓘ 備註與部署資訊
+        </button>
+      </div>
+      <h1>太空站機器人 Int-Ball2 3D 飛行模擬</h1>
+      <p class="subtitle">KIBO-RPC 7th 真實座標與 AR 標記幾何還原（<code>area_config.json</code>）</p>
+    </div>
+
+    <div class="run-switcher" role="tablist" aria-label="模擬場次切換">
+      <button class="run-btn active" data-run="run253">
+        <span class="run-name">第 253 場</span>
+        <span class="run-meta">10/10 檢查點・139 秒</span>
+      </button>
+      <button class="run-btn" data-run="run61">
+        <span class="run-name">第 61 場</span>
+        <span class="run-meta">4/10 檢查點・127 秒</span>
+      </button>
+      <button class="run-btn" data-run="run301">
+        <span class="run-name">第 301 場</span>
+        <span class="run-meta">新情境・KNN 誤差 &lt;5s</span>
+      </button>
+      <button class="run-btn" data-run="run308">
+        <span class="run-name">第 308 場</span>
+        <span class="run-meta">新情境・KNN 誤差 &lt;5s</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right Telemetry Panel -->
+  <aside class="panel telemetry">
+    <div class="panel-title">
+      <span>即時飛行遙測</span>
+      <span id="status-pill" class="status-pill">飛行中</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">經過時間</div>
+        <div class="kpi-value"><span id="hud-time">0.0</span><small> 秒</small></div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-label">通過檢查點</div>
+        <div class="kpi-value"><span id="hud-cp">0</span><small> / 10</small></div>
+      </div>
+    </div>
+
+    <div class="info-list">
+      <div class="info-row">
+        <span>目前目標</span>
+        <strong id="hud-target">準備起飛</strong>
+      </div>
+      <div class="info-row">
+        <span>距目標標記</span>
+        <strong id="hud-dist">—</strong>
+      </div>
+      <div class="info-row">
+        <span>座標 (ROS m)</span>
+        <strong id="hud-pos" class="mono">0.50, 0.00, 0.85</strong>
+      </div>
+      <div class="info-row">
+        <span>總時間 / 目標</span>
+        <strong id="hud-total">139 秒 / 10 點</strong>
+      </div>
+    </div>
+
+    <div id="run-note" class="run-note"></div>
+
+    <div class="panel-divider"></div>
+
+    <div class="panel-subtitle">檢查點進度</div>
+    <div id="checkpoint-list" class="cp-chips"></div>
+
+    <div class="panel-divider"></div>
+
+    <div class="panel-subtitle">視角切換</div>
+    <div class="cam-grid">
+      <button class="cam-btn active" data-cam="overview">全景 cutaway</button>
+      <button class="cam-btn" data-cam="side">側面剖視</button>
+      <button class="cam-btn" data-cam="chase">跟拍 Int-Ball2</button>
+      <button class="cam-btn" data-cam="airlock">氣閘艙視角</button>
+    </div>
+
+    <div class="panel-divider"></div>
+
+    <div class="panel-subtitle">圖層顯示</div>
+    <div class="toggle-grid">
+      <label class="toggle"><input type="checkbox" id="tog-safe" checked /> <span>SafeArea 安全區</span></label>
+      <label class="toggle"><input type="checkbox" id="tog-bands" checked /> <span>評分圈 (0.1–0.3m)</span></label>
+      <label class="toggle"><input type="checkbox" id="tog-labels" checked /> <span>標記名稱</span></label>
+      <label class="toggle"><input type="checkbox" id="tog-trail" checked /> <span>飛行軌跡</span></label>
+    </div>
+  </aside>
+
+  <!-- Bottom Playback Bar -->
+  <footer class="playback-bar">
+    <div class="pb-buttons">
+      <button id="btn-play" class="pb-btn primary" title="播放 / 暫停">⏸ 暫停</button>
+      <button id="btn-restart" class="pb-btn" title="重新開始">↺ 重播</button>
+    </div>
+
+    <div class="scrubber-wrap">
+      <input id="timeline" type="range" min="0" max="1000" value="0" />
+      <div class="scrubber-meta">
+        <span id="pb-current">0.0s</span>
+        <span>路徑為依海報成績示意重建・AR 標記與 SafeArea 為官方真實座標</span>
+        <span id="pb-duration">139.0s</span>
+      </div>
+    </div>
+
+    <div class="speed-group" aria-label="播放速度">
+      <button class="speed-btn" data-speed="1">1×</button>
+      <button class="speed-btn active" data-speed="4">4×</button>
+      <button class="speed-btn" data-speed="8">8×</button>
+      <button class="speed-btn" data-speed="16">16×</button>
+    </div>
+  </footer>
+
+  <!-- Remark / Deployment Info Panel -->
+  <div id="remark-modal" class="remark-modal hidden" role="dialog" aria-modal="true" aria-labelledby="remark-title">
+    <div class="remark-backdrop" data-close-remark></div>
+    <div class="remark-card">
+      <div class="remark-header">
+        <div>
+          <span class="badge">PROJECT REMARKS</span>
+          <h2 id="remark-title">備註與部署資訊</h2>
+        </div>
+        <button id="btn-remark-close" class="remark-close" type="button" aria-label="關閉備註面板">✕</button>
+      </div>
+
+      <div class="remark-list">
+        <div class="remark-item">
+          <span class="remark-key">線上網址 (Live URL)</span>
+          <a href="https://kibo.usdollar.win" target="_blank" rel="noopener noreferrer" class="remark-link">
+            https://kibo.usdollar.win ↗
+          </a>
+        </div>
+
+        <div class="remark-item">
+          <span class="remark-key">託管主機 (Host)</span>
+          <span class="remark-val mono">ropitwo (Cloudflare Tunnel · 127.0.0.1:18796)</span>
+        </div>
+
+        <div class="remark-item">
+          <span class="remark-key">GitHub 專案 (Repository)</span>
+          <a href="https://github.com/rolandtalk/kibo-3d-demo" target="_blank" rel="noopener noreferrer" class="remark-link">
+            github.com/rolandtalk/kibo-3d-demo ↗
+          </a>
+        </div>
+
+        <div class="remark-item">
+          <span class="remark-key">對話 ID (Chat ID)</span>
+          <div class="remark-copy-row">
+            <code id="chat-id-text" class="remark-code">dabcdc6f-4e97-4412-b0fd-d2e665a93d5b</code>
+            <button id="btn-copy-chat" class="copy-btn" type="button">複製</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="remark-note">
+        <strong>資料與幾何說明：</strong>
+        AR 標記（#1–#12）位置、四元數、官方貼圖與 <code>SafeArea</code> 邊界皆直接取自 Kibo-RPC 7th 模擬器（<code>krpc7th-simulator.tar.gz</code>）。飛行軌跡為依海報紀錄之時間與檢查點數所重建的示意路徑。
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <p>正在載入 Kibo 實驗艙與官方 AR 標記貼圖...</p>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
