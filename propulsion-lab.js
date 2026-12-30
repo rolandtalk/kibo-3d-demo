@@ -428,7 +428,7 @@ export function initPropulsionLab() {
   document.getElementById('btn-xray-toggle').addEventListener('click', (e) => {
     xrayMode = !xrayMode;
     e.currentTarget.classList.toggle('active', xrayMode);
-    e.currentTarget.textContent = xrayMode ? 'X-Ray 透視：開' : 'X-Ray 透視：關';
+    e.currentTarget.textContent = xrayMode ? '外殼透視：開' : '外殼透視：關';
   });
 
   document.getElementById('btn-grav-0').addEventListener('click', () => {
