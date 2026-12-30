@@ -490,27 +490,42 @@ function buildRouteForRun(runKey) {
   const sampleCount = 320;
   const fullPts = curve.getPoints(sampleCount);
 
-  // Full planned path (faint dashed guide)
+  // Build thick 3D TubeGeometry for active flight trail (WebGL LineBasicMaterial ignores linewidth > 1)
+  const tubeTubularSegs = 280;
+  const tubeRadialSegs = 10;
+  const trailGeo = new THREE.TubeGeometry(curve, tubeTubularSegs, 0.026, tubeRadialSegs, false);
+  const trailPosAttr = trailGeo.attributes.position;
+  const trailColors = new Float32Array(trailPosAttr.count * 3);
+  trailGeo.setAttribute('color', new THREE.BufferAttribute(trailColors, 3));
+  trailGeo.setDrawRange(0, 0);
+
+  const trailMat = new THREE.MeshBasicMaterial({
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.96,
+  });
+  const trailLine = new THREE.Mesh(trailGeo, trailMat);
+  trailLine.userData = {
+    tubularSegs: tubeTubularSegs,
+    radialSegs: tubeRadialSegs,
+    totalIndices: trailGeo.index ? trailGeo.index.count : trailPosAttr.count,
+  };
+  state.trailLine = trailLine;
+  rosRoot.add(trailLine);
+
+  // Thin faint planned path guide (deep red dashed)
   const fullGeo = new THREE.BufferGeometry().setFromPoints(fullPts);
   const fullMat = new THREE.LineDashedMaterial({
-    color: run.color,
+    color: 0xef4444,
     dashSize: 0.14,
-    gapSize: 0.08,
+    gapSize: 0.09,
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.35,
   });
   const fullLine = new THREE.Line(fullGeo, fullMat);
   fullLine.computeLineDistances();
   state.fullRouteLine = fullLine;
   rosRoot.add(fullLine);
-
-  // Active flight trail (grows with time)
-  const trailGeo = new THREE.BufferGeometry().setFromPoints(fullPts);
-  trailGeo.setDrawRange(0, 0);
-  const trailMat = new THREE.LineBasicMaterial({ color: run.color, linewidth: 2 });
-  const trailLine = new THREE.Line(trailGeo, trailMat);
-  state.trailLine = trailLine;
-  rosRoot.add(trailLine);
 
   // Estimate normalized curve parameter u for each stop
   for (const stop of stops) {
@@ -619,9 +634,13 @@ function updateSimulationAt(t) {
     statusPill.className = 'status-pill';
   }
 
-  // Update active trail line
-  const drawPts = Math.floor(progress * sampleCount) + 1;
-  state.trailLine.geometry.setDrawRange(0, drawPts);
+  // Update active 3D red tube draw range (grows smoothly with time)
+  if (state.trailLine?.userData?.totalIndices) {
+    const { tubularSegs, radialSegs, totalIndices } = state.trailLine.userData;
+    const segsToDraw = Math.min(tubularSegs, Math.floor(progress * tubularSegs));
+    const idxCount = Math.min(totalIndices, segsToDraw * radialSegs * 6);
+    state.trailLine.geometry.setDrawRange(0, idxCount);
+  }
 
   // Update HUD text
   document.getElementById('hud-time').textContent = t.toFixed(1);
@@ -828,6 +847,47 @@ function wireEvents() {
   });
 }
 
+const _tmpVert = new THREE.Vector3();
+const _colNear = new THREE.Color(0xff6b6b); // Bright vivid red (close to camera)
+const _colMid  = new THREE.Color(0xdc2626); // Rich crimson (mid distance)
+const _colFar  = new THREE.Color(0x4a0414); // Deep dark burgundy (far from camera)
+const _colTmp  = new THREE.Color();
+
+function updateTrailDepthColors() {
+  if (!state.trailLine || !state.trailLine.visible) return;
+  const geo = state.trailLine.geometry;
+  const posAttr = geo.attributes.position;
+  const colAttr = geo.attributes.color;
+  if (!posAttr || !colAttr) return;
+
+  const camPos = camera.position;
+  const matWorld = state.trailLine.matrixWorld;
+  let minD = Infinity;
+  let maxD = -Infinity;
+
+  // Quick pass: find distance range across the tube vertices
+  const step = Math.max(1, Math.floor(posAttr.count / 180));
+  for (let i = 0; i < posAttr.count; i += step) {
+    _tmpVert.fromBufferAttribute(posAttr, i).applyMatrix4(matWorld);
+    const d = _tmpVert.distanceTo(camPos);
+    if (d < minD) minD = d;
+    if (d > maxD) maxD = d;
+  }
+  const span = Math.max(0.5, maxD - minD);
+
+  for (let i = 0; i < posAttr.count; i++) {
+    _tmpVert.fromBufferAttribute(posAttr, i).applyMatrix4(matWorld);
+    const t = THREE.MathUtils.clamp((_tmpVert.distanceTo(camPos) - minD) / span, 0, 1);
+    if (t < 0.5) {
+      _colTmp.copy(_colNear).lerp(_colMid, t * 2);
+    } else {
+      _colTmp.copy(_colMid).lerp(_colFar, (t - 0.5) * 2);
+    }
+    colAttr.setXYZ(i, _colTmp.r, _colTmp.g, _colTmp.b);
+  }
+  colAttr.needsUpdate = true;
+}
+
 let lastTime = performance.now();
 function animate(now) {
   requestAnimationFrame(animate);
@@ -852,6 +912,7 @@ function animate(now) {
   }
 
   controls.update();
+  updateTrailDepthColors();
   renderer.render(scene, camera);
   projectLabels();
 }
