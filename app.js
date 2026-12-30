@@ -840,10 +840,11 @@ function wireEvents() {
   telToggle.addEventListener('click', () => {
     setPanelCollapsed(!telPanel.classList.contains('collapsed'));
   });
-  // Auto-collapse telemetry drawer on compact/phone viewports so the 3D cabin stays unobstructed
+  // Auto-collapse telemetry drawer on compact/phone viewports and frame cabin to fit aspect ratio
   if (window.innerWidth <= 900 || window.innerHeight <= 540) {
     setPanelCollapsed(true);
-    camera.position.set(0.4, 2.1, -9.8);
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    camera.position.set(aspect < 1 ? 0.0 : 0.4, aspect < 1 ? 2.8 : 2.1, aspect < 1 ? -16.2 : -9.8);
     controls.target.set(0.0, 0.0, 0.0);
     controls.update();
   }

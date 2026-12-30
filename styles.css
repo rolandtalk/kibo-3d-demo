@@ -552,133 +552,6 @@ html, body {
   transform: scale(0.96);
 }
 
-@media (max-width: 900px), (max-height: 540px) {
-  .topbar {
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    gap: 6px;
-  }
-  .brand {
-    padding: 7px 10px;
-    border-radius: 10px;
-  }
-  .brand h1 {
-    font-size: 13.5px;
-    line-height: 1.25;
-  }
-  .brand .subtitle {
-    display: none;
-  }
-  .brand-actions {
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .run-switcher {
-    gap: 4px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    max-width: 100%;
-    padding-bottom: 2px;
-  }
-  .run-btn {
-    min-width: auto;
-    padding: 5px 9px;
-    border-radius: 9px;
-    flex-shrink: 0;
-  }
-  .run-name {
-    font-size: 11.5px;
-  }
-  .run-meta {
-    font-size: 9.5px;
-  }
-
-  /* Keep telemetry as a compact retractable side drawer instead of covering the 3D scene */
-  .panel.telemetry {
-    top: 64px;
-    right: 8px;
-    bottom: 68px;
-    left: auto;
-    width: min(260px, 78vw);
-    max-height: none;
-    padding: 10px 12px;
-    gap: 8px;
-    border-radius: 12px;
-  }
-  .panel-toggle-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    top: 76px;
-    right: min(268px, calc(78vw + 8px));
-    width: 26px;
-    height: 46px;
-  }
-  .panel-toggle-btn.collapsed {
-    right: 0;
-  }
-
-  /* Compact bottom-left controls */
-  .bottom-left-dock {
-    left: 8px;
-    bottom: 66px;
-    transform: scale(0.84);
-    transform-origin: bottom left;
-    gap: 8px;
-  }
-
-  /* Slim playback bar */
-  /* Playback Bar */
-.playback-bar {
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    padding: 6px 10px;
-    gap: 8px;
-    border-radius: 10px;
-  }
-  .pb-btn {
-    font-size: 11.5px;
-    padding: 5px 9px;
-  }
-  .speed-btn {
-    font-size: 10.5px;
-    padding: 4px 6px;
-  }
-  .scrubber-meta span:nth-child(2) {
-    display: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .topbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .brand-top {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .run-switcher {
-    justify-content: flex-start;
-  }
-  .panel.telemetry {
-    top: 126px;
-    bottom: 72px;
-  }
-  .panel-toggle-btn {
-    top: 138px;
-  }
-  .bottom-left-dock {
-    bottom: 64px;
-    transform: scale(0.76);
-    transform-origin: bottom left;
-  }
-  .speed-group {
-    display: none;
-  }
-}
 /* Playback Bar */
 .playback-bar {
   position: fixed;
@@ -1529,4 +1402,162 @@ html, body {
   to { transform: rotate(360deg); }
 }
 
-/* Mobile layout handled by unified responsive block above */
+/* Unified mobile responsive rules (placed last so cascade always applies cleanly) */
+@media (max-width: 900px), (max-height: 540px) {
+  .topbar {
+    top: 6px;
+    left: 8px;
+    right: 8px;
+    gap: 6px;
+    align-items: center;
+  }
+  .brand {
+    padding: 6px 9px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    max-width: 48vw;
+  }
+  .brand-top .badge {
+    display: none;
+  }
+  .brand h1 {
+    font-size: 12.5px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand .subtitle {
+    display: none;
+  }
+  .brand-actions {
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .brand-actions::-webkit-scrollbar,
+  .run-switcher::-webkit-scrollbar {
+    display: none;
+  }
+  .run-switcher {
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end;
+    padding-bottom: 0;
+  }
+  .run-btn {
+    min-width: auto;
+    padding: 4px 8px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .run-name {
+    font-size: 11px;
+  }
+  .run-meta {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .marker-label {
+    font-size: 8.5px;
+    padding: 1px 4px;
+  }
+
+  .panel.telemetry {
+    top: 64px;
+    right: 8px;
+    bottom: 62px;
+    left: auto;
+    width: min(260px, 78vw);
+    max-height: none;
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+  .panel-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 76px;
+    right: min(268px, calc(78vw + 8px));
+    width: 26px;
+    height: 44px;
+  }
+  .panel-toggle-btn.collapsed {
+    right: 0;
+  }
+
+  .bottom-left-dock {
+    left: 8px;
+    bottom: 62px;
+    transform: scale(0.70);
+    transform-origin: bottom left;
+    gap: 8px;
+  }
+
+  .playback-bar {
+    left: 8px;
+    right: 8px;
+    bottom: 6px;
+    padding: 5px 8px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+  .pb-btn {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  .speed-btn {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+  .scrubber-meta {
+    font-size: 9.5px;
+    gap: 8px;
+  }
+  .scrubber-meta span:nth-child(2) {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .brand {
+    max-width: 100%;
+  }
+  .brand h1 {
+    font-size: 13.5px;
+  }
+  .brand-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .run-switcher {
+    justify-content: flex-start;
+    flex: none;
+  }
+  .panel.telemetry {
+    top: 146px;
+    bottom: 68px;
+  }
+  .panel-toggle-btn {
+    top: 174px;
+  }
+  .bottom-left-dock {
+    bottom: 64px;
+    transform: scale(0.74);
+    transform-origin: bottom left;
+  }
+  .speed-group {
+    display: none;
+  }
+}
