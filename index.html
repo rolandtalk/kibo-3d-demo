@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kibo-RPC 3D 飛行模擬展示｜永慶高中 大數據分析課程</title>
-  <link rel="stylesheet" href="./styles.css?v=20261230i" />
+  <link rel="stylesheet" href="./styles.css?v=20261230j" />
   <script type="importmap">
     {
       "imports": {
@@ -195,6 +195,7 @@
       <div class="lab-tabs" role="tablist">
         <button class="lab-tab active" data-tab="xray" type="button">⚡ 8 風扇 6-DOF 互動</button>
         <button class="lab-tab" data-tab="photos" type="button">📷 實機照片 (JAXA/NASA)</button>
+        <button class="lab-tab" data-tab="videos" type="button">🎬 實機影片 (YouTube)</button>
         <button class="lab-tab" data-tab="nav" type="button">🧭 導航與充電原理</button>
       </div>
 
@@ -271,7 +272,69 @@
         </div>
       </div>
 
-      <!-- Tab 3: Navigation & Charging -->
+      <!-- Tab 3: Real YouTube Videos -->
+      <div class="lab-pane" data-pane="videos">
+        <div class="videos-grid">
+          <div class="video-card featured">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/QR6R9g1MANU"
+                title="Evolving Free Flight in Zero Gravity! Int-Ball2 Pioneers Next-Generation Robotic Technology"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-meta">
+              <strong>Evolving Free Flight in Zero Gravity! Int-Ball2 Pioneers Next-Generation Robotic Technology</strong>
+              <span>JAXA | 宇宙航空研究開発機構 — 官方實機介紹：Kibo 艙內無重力飛行與自動停靠充電</span>
+              <a href="https://www.youtube.com/watch?v=QR6R9g1MANU" target="_blank" rel="noopener noreferrer" class="remark-link">
+                在 YouTube 開啟 ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/cyZjcF5ePcI"
+                title="Real vs. Virtual: Int-Ball2 Motion Compared Using ISS Data"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-meta">
+              <strong>Real vs. Virtual: Int-Ball2 Motion Compared Using ISS Data</strong>
+              <span>SpaceData Inc. — ISS 真實飛行數據與虛擬數位分身並排比較</span>
+              <a href="https://www.youtube.com/watch?v=cyZjcF5ePcI" target="_blank" rel="noopener noreferrer" class="remark-link">
+                在 YouTube 開啟 ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/LfSdsDRWvlQ"
+                title="7th Kibo-RPC Tutorial Video 03 Compressing Source Code and Simulator"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-meta">
+              <strong>7th Kibo-RPC Tutorial Video 03 Compressing Source Code and Simulator</strong>
+              <span>JAXA | 宇宙航空研究開発機構 — 第 7 屆 Kibo-RPC 模擬器官方教學</span>
+              <a href="https://www.youtube.com/watch?v=LfSdsDRWvlQ" target="_blank" rel="noopener noreferrer" class="remark-link">
+                在 YouTube 開啟 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Navigation & Charging -->
       <div class="lab-pane" data-pane="nav">
         <div class="nav-cards">
           <div class="nav-card">
@@ -376,6 +439,6 @@
     <p>正在載入 Kibo 實驗艙與官方 AR 標記貼圖...</p>
   </div>
 
-  <script type="module" src="./app.js?v=20261230i"></script>
+  <script type="module" src="./app.js?v=20261230j"></script>
 </body>
 </html>
