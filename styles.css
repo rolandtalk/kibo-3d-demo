@@ -441,9 +441,15 @@ html, body {
   display: flex;
   align-items: flex-end;
   gap: 10px;
+  transition: left 0.22s ease;
 }
 
-/* On-screen Camera Move / Rotate Control Pad (retractable) */
+.bottom-left-dock.pad-collapsed {
+  left: 0;
+  gap: 8px;
+}
+
+/* On-screen Camera Move / Rotate Control Pad (retractable to left edge vertical tab) */
 .nav-pad {
   background: var(--navy-glass);
   border: 1px solid var(--border);
@@ -454,6 +460,38 @@ html, body {
   flex-direction: column;
   gap: 5px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: padding 0.2s ease, border-radius 0.2s ease;
+}
+
+.nav-pad.collapsed {
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  padding: 10px 6px;
+  align-items: center;
+}
+
+.nav-pad.collapsed .nav-pad-header {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+}
+
+.nav-pad.collapsed .nav-pad-title {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  justify-content: center;
+}
+
+html[lang="en"] .nav-pad.collapsed .nav-pad-title {
+  text-orientation: mixed;
+  letter-spacing: 0.04em;
+}
+
+.nav-pad.collapsed .nav-pad-title small {
+  display: none;
 }
 
 .nav-pad-header {
@@ -487,10 +525,6 @@ html, body {
 }
 
 .nav-pad.collapsed .nav-pad-body {
-  display: none;
-}
-
-.nav-pad.collapsed .nav-pad-title small {
   display: none;
 }
 
@@ -1537,6 +1571,9 @@ html, body {
     transform: scale(0.70);
     transform-origin: bottom left;
     gap: 8px;
+  }
+  .bottom-left-dock.pad-collapsed {
+    left: 0;
   }
 
   .playback-bar {

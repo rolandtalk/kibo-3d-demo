@@ -849,14 +849,16 @@ function wireEvents() {
     controls.update();
   }
 
-  // Retractable 視角控制 pad (auto-collapsed on phones for an even cleaner 3D view)
+  // Retractable 視角控制 pad (retracts to left edge vertical tab; shifts Int-Ball2 構造 left)
+  const navDock = document.querySelector('.bottom-left-dock');
   const navPad = document.getElementById('nav-pad');
   const navPadToggle = document.getElementById('btn-navpad-toggle');
   const navPadChevron = document.getElementById('navpad-chevron');
   const setNavPadCollapsed = (collapsed) => {
     navPad.classList.toggle('collapsed', collapsed);
+    if (navDock) navDock.classList.toggle('pad-collapsed', collapsed);
     navPadToggle.setAttribute('aria-expanded', String(!collapsed));
-    navPadChevron.textContent = collapsed ? '▸' : '▾';
+    navPadChevron.textContent = collapsed ? '›' : '‹';
   };
   navPadToggle.addEventListener('click', () => {
     setNavPadCollapsed(!navPad.classList.contains('collapsed'));
