@@ -552,15 +552,133 @@ html, body {
   transform: scale(0.96);
 }
 
-@media (max-width: 900px) {
-  .bottom-left-dock {
-    bottom: 324px;
+@media (max-width: 900px), (max-height: 540px) {
+  .topbar {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+  .brand {
+    padding: 7px 10px;
+    border-radius: 10px;
+  }
+  .brand h1 {
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  .brand .subtitle {
+    display: none;
+  }
+  .brand-actions {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .run-switcher {
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .run-btn {
+    min-width: auto;
+    padding: 5px 9px;
+    border-radius: 9px;
+    flex-shrink: 0;
+  }
+  .run-name {
+    font-size: 11.5px;
+  }
+  .run-meta {
+    font-size: 9.5px;
+  }
+
+  /* Keep telemetry as a compact retractable side drawer instead of covering the 3D scene */
+  .panel.telemetry {
+    top: 64px;
+    right: 8px;
+    bottom: 68px;
+    left: auto;
+    width: min(260px, 78vw);
+    max-height: none;
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 12px;
   }
   .panel-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 76px;
+    right: min(268px, calc(78vw + 8px));
+    width: 26px;
+    height: 46px;
+  }
+  .panel-toggle-btn.collapsed {
+    right: 0;
+  }
+
+  /* Compact bottom-left controls */
+  .bottom-left-dock {
+    left: 8px;
+    bottom: 66px;
+    transform: scale(0.84);
+    transform-origin: bottom left;
+    gap: 8px;
+  }
+
+  /* Slim playback bar */
+  /* Playback Bar */
+.playback-bar {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 6px 10px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+  .pb-btn {
+    font-size: 11.5px;
+    padding: 5px 9px;
+  }
+  .speed-btn {
+    font-size: 10.5px;
+    padding: 4px 6px;
+  }
+  .scrubber-meta span:nth-child(2) {
     display: none;
   }
 }
 
+@media (max-width: 640px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .brand-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .run-switcher {
+    justify-content: flex-start;
+  }
+  .panel.telemetry {
+    top: 126px;
+    bottom: 72px;
+  }
+  .panel-toggle-btn {
+    top: 138px;
+  }
+  .bottom-left-dock {
+    bottom: 64px;
+    transform: scale(0.76);
+    transform-origin: bottom left;
+  }
+  .speed-group {
+    display: none;
+  }
+}
 /* Playback Bar */
 .playback-bar {
   position: fixed;
@@ -1411,19 +1529,4 @@ html, body {
   to { transform: rotate(360deg); }
 }
 
-@media (max-width: 900px) {
-  .topbar {
-    flex-direction: column;
-  }
-  .panel.telemetry {
-    top: auto;
-    bottom: 92px;
-    left: 16px;
-    right: 16px;
-    width: auto;
-    max-height: 220px;
-  }
-  .scrubber-meta span:nth-child(2) {
-    display: none;
-  }
-}
+/* Mobile layout handled by unified responsive block above */

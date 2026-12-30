@@ -831,12 +831,22 @@ function wireEvents() {
   // Retractable right-hand telemetry panel
   const telPanel = document.getElementById('telemetry-panel');
   const telToggle = document.getElementById('btn-panel-toggle');
-  telToggle.addEventListener('click', () => {
-    const collapsed = telPanel.classList.toggle('collapsed');
+  const setPanelCollapsed = (collapsed) => {
+    telPanel.classList.toggle('collapsed', collapsed);
     telToggle.classList.toggle('collapsed', collapsed);
     telToggle.setAttribute('aria-expanded', String(!collapsed));
     telToggle.textContent = collapsed ? '‹' : '›';
+  };
+  telToggle.addEventListener('click', () => {
+    setPanelCollapsed(!telPanel.classList.contains('collapsed'));
   });
+  // Auto-collapse telemetry drawer on compact/phone viewports so the 3D cabin stays unobstructed
+  if (window.innerWidth <= 900 || window.innerHeight <= 540) {
+    setPanelCollapsed(true);
+    camera.position.set(0.4, 2.1, -9.8);
+    controls.target.set(0.0, 0.0, 0.0);
+    controls.update();
+  }
 
   // On-screen camera move / rotate buttons (works on mouse & touchscreens)
   const applyCamAction = (act) => {
