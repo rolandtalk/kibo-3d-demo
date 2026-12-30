@@ -1474,19 +1474,30 @@ html[lang="en"] .nav-pad.collapsed .nav-pad-title {
   to { transform: rotate(360deg); }
 }
 
-/* Bottom-right Floating Refresh / Reset Button */
-.reset-fab {
+/* Bottom-right Floating Actions (Fullscreen + Refresh) */
+.fab-group {
   position: fixed;
   right: 308px;
   bottom: 92px;
   z-index: 14;
+  display: flex;
+  gap: 8px;
+  transition: right 0.25s ease;
+}
+
+.panel-toggle-btn.collapsed ~ .fab-group,
+body.panel-is-collapsed .fab-group {
+  right: 16px;
+}
+
+.reset-fab {
   width: 44px;
   height: 44px;
   border-radius: 999px;
   background: var(--navy-glass);
   border: 1px solid rgba(94, 234, 212, 0.55);
   color: #5eead4;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
@@ -1495,31 +1506,29 @@ html[lang="en"] .nav-pad.collapsed .nav-pad-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: right 0.25s ease, transform 0.16s ease, background 0.16s ease;
-}
-
-.panel-toggle-btn.collapsed ~ .reset-fab,
-body.panel-is-collapsed .reset-fab {
-  right: 16px;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
 }
 
 .reset-fab:hover {
   background: var(--teal);
   color: #fff;
-  transform: rotate(-35deg) scale(1.06);
+  transform: scale(1.06);
 }
 
 .reset-fab:active {
-  transform: rotate(-120deg) scale(0.95);
+  transform: scale(0.95);
 }
 
 @media (max-width: 900px), (max-height: 540px) {
-  .reset-fab {
+  .fab-group {
     right: 12px;
     bottom: 12px;
+    gap: 6px;
+  }
+  .reset-fab {
     width: 40px;
     height: 40px;
-    font-size: 20px;
+    font-size: 18px;
   }
 }
 

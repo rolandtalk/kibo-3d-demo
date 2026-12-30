@@ -981,6 +981,26 @@ function wireEvents() {
 
   document.getElementById('btn-reset-default')?.addEventListener('click', resetToDefaultDisplay);
 
+  const btnFs = document.getElementById('btn-fullscreen');
+  if (btnFs) {
+    const syncFsIcon = () => {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      btnFs.textContent = isFs ? '⤢' : '⛶';
+    };
+    btnFs.addEventListener('click', () => {
+      const el = document.documentElement;
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      if (isFs) {
+        (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
+      } else {
+        (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el)?.catch?.(() => {});
+      }
+    });
+    document.addEventListener('fullscreenchange', syncFsIcon);
+    document.addEventListener('webkitfullscreenchange', syncFsIcon);
+    syncFsIcon();
+  }
+
   // Remark panel toggle
   const remarkModal = document.getElementById('remark-modal');
   const setRemarkOpen = (open) => {
