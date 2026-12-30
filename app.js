@@ -102,7 +102,7 @@ controls.touches = {
   TWO: THREE.TOUCH.DOLLY_PAN,
 };
 controls.minDistance = 1.2;
-controls.maxDistance = 18;
+controls.maxDistance = 30;
 controls.target.copy(CAMERA_PRESETS.overview.target);
 
 // Lighting
@@ -844,7 +844,7 @@ function wireEvents() {
   if (window.innerWidth <= 900 || window.innerHeight <= 540) {
     setPanelCollapsed(true);
     const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-    camera.position.set(aspect < 1 ? 0.0 : 0.4, aspect < 1 ? 2.8 : 2.1, aspect < 1 ? -16.2 : -9.8);
+    camera.position.set(aspect < 1 ? 0.0 : 0.4, aspect < 1 ? 3.2 : 2.1, aspect < 1 ? -24.0 : -9.8);
     controls.target.set(0.0, 0.0, 0.0);
     controls.update();
   }
