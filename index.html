@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kibo-RPC 3D 飛行模擬展示｜永慶高中 大數據分析課程</title>
-  <link rel="stylesheet" href="./styles.css?v=20261230p" />
+  <link rel="stylesheet" href="./styles.css?v=20261230q" />
   <script type="importmap">
     {
       "imports": {
@@ -64,23 +64,28 @@
   <!-- Floating Camera Pad + Int-Ball2 構造 Card (bottom-left above playback bar) -->
   <div class="bottom-left-dock">
     <div id="nav-pad" class="nav-pad" aria-label="視角與移動控制">
-      <div class="nav-pad-title"><span data-i18n="navPadTitle">視角控制</span> <small data-i18n="navPadHint">(滑鼠拖曳/滾輪亦可)</small></div>
-      <div class="nav-pad-row">
-        <button class="np-btn" data-cam-act="rotL" type="button" title="Rotate Left">↺</button>
-        <button class="np-btn" data-cam-act="rotU" type="button" title="Rotate Up">▲</button>
-        <button class="np-btn" data-cam-act="rotR" type="button" title="Rotate Right">↻</button>
-        <button class="np-btn" data-cam-act="zoomIn" type="button" title="Zoom In">＋</button>
-      </div>
-      <div class="nav-pad-row">
-        <button class="np-btn" data-cam-act="panL" type="button" title="Pan Left">←</button>
-        <button class="np-btn" data-cam-act="rotD" type="button" title="Rotate Down">▼</button>
-        <button class="np-btn" data-cam-act="panR" type="button" title="Pan Right">→</button>
-        <button class="np-btn" data-cam-act="zoomOut" type="button" title="Zoom Out">－</button>
-      </div>
-      <div class="nav-pad-row">
-        <button class="np-btn wide" data-cam-act="panU" type="button" data-i18n="panUp">↑ 上移</button>
-        <button class="np-btn wide" data-cam-act="panD" type="button" data-i18n="panDown">↓ 下移</button>
-        <button class="np-btn wide" data-cam-act="reset" type="button" data-i18n="resetView">⌖ 重置</button>
+      <button id="btn-navpad-toggle" class="nav-pad-header" type="button" aria-expanded="true" aria-controls="nav-pad-body">
+        <span class="nav-pad-title"><span data-i18n="navPadTitle">視角控制</span> <small data-i18n="navPadHint">(滑鼠拖曳/滾輪亦可)</small></span>
+        <span id="navpad-chevron" class="navpad-chevron">▾</span>
+      </button>
+      <div id="nav-pad-body" class="nav-pad-body">
+        <div class="nav-pad-row">
+          <button class="np-btn" data-cam-act="rotL" type="button" title="Rotate Left">↺</button>
+          <button class="np-btn" data-cam-act="rotU" type="button" title="Rotate Up">▲</button>
+          <button class="np-btn" data-cam-act="rotR" type="button" title="Rotate Right">↻</button>
+          <button class="np-btn" data-cam-act="zoomIn" type="button" title="Zoom In">＋</button>
+        </div>
+        <div class="nav-pad-row">
+          <button class="np-btn" data-cam-act="panL" type="button" title="Pan Left">←</button>
+          <button class="np-btn" data-cam-act="rotD" type="button" title="Rotate Down">▼</button>
+          <button class="np-btn" data-cam-act="panR" type="button" title="Pan Right">→</button>
+          <button class="np-btn" data-cam-act="zoomOut" type="button" title="Zoom Out">－</button>
+        </div>
+        <div class="nav-pad-row">
+          <button class="np-btn wide" data-cam-act="panU" type="button" data-i18n="panUp">↑ 上移</button>
+          <button class="np-btn wide" data-cam-act="panD" type="button" data-i18n="panDown">↓ 下移</button>
+          <button class="np-btn wide" data-cam-act="reset" type="button" data-i18n="resetView">⌖ 重置</button>
+        </div>
       </div>
     </div>
 
@@ -443,6 +448,6 @@
     <p>正在載入 Kibo 實驗艙與官方 AR 標記貼圖...</p>
   </div>
 
-  <script type="module" src="./app.js?v=20261230p"></script>
+  <script type="module" src="./app.js?v=20261230q"></script>
 </body>
 </html>

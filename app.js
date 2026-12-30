@@ -849,6 +849,22 @@ function wireEvents() {
     controls.update();
   }
 
+  // Retractable 視角控制 pad (auto-collapsed on phones for an even cleaner 3D view)
+  const navPad = document.getElementById('nav-pad');
+  const navPadToggle = document.getElementById('btn-navpad-toggle');
+  const navPadChevron = document.getElementById('navpad-chevron');
+  const setNavPadCollapsed = (collapsed) => {
+    navPad.classList.toggle('collapsed', collapsed);
+    navPadToggle.setAttribute('aria-expanded', String(!collapsed));
+    navPadChevron.textContent = collapsed ? '▸' : '▾';
+  };
+  navPadToggle.addEventListener('click', () => {
+    setNavPadCollapsed(!navPad.classList.contains('collapsed'));
+  });
+  if (window.innerWidth <= 900 || window.innerHeight <= 540) {
+    setNavPadCollapsed(true);
+  }
+
   // On-screen camera move / rotate buttons (works on mouse & touchscreens)
   const applyCamAction = (act) => {
     if (state.cameraMode === 'chase' && act !== 'zoomIn' && act !== 'zoomOut') {
