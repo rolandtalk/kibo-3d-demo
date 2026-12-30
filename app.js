@@ -183,13 +183,13 @@ function buildKiboCabin() {
   floor.receiveShadow = true;
   cabin.add(floor);
 
-  // Ceiling
+  // Ceiling (partially visible semi-translucent roof so light strips & #8/#10 markers read clearly)
   const ceiling = new THREE.Mesh(new THREE.BoxGeometry(7.24, 2.1, 0.06), new THREE.MeshStandardMaterial({
-    color: 0xcbd5e1,
-    roughness: 0.65,
-    metalness: 0.15,
+    color: 0x334155,
+    roughness: 0.55,
+    metalness: 0.25,
     transparent: true,
-    opacity: 0.22,
+    opacity: 0.54,
     depthWrite: false,
   }));
   ceiling.position.set(3.6, 0.02, 1.915);
