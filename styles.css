@@ -1622,8 +1622,8 @@ html[lang="en"] .nav-pad.collapsed .nav-pad-title {
 
   .bottom-left-dock {
     left: 8px;
-    bottom: 62px;
-    transform: scale(0.70);
+    bottom: 12px;
+    transform: scale(0.76);
     transform-origin: bottom left;
     gap: 8px;
   }
@@ -1631,28 +1631,14 @@ html[lang="en"] .nav-pad.collapsed .nav-pad-title {
     left: 0;
   }
 
+  /* Hide bottom playback bar on compact/phone viewports to maximize 3D viewing space */
   .playback-bar {
-    left: 8px;
-    right: 8px;
-    bottom: 6px;
-    padding: 5px 8px;
-    gap: 6px;
-    border-radius: 10px;
-  }
-  .pb-btn {
-    font-size: 11px;
-    padding: 4px 8px;
-  }
-  .speed-btn {
-    font-size: 10px;
-    padding: 3px 6px;
-  }
-  .scrubber-meta {
-    font-size: 9.5px;
-    gap: 8px;
-  }
-  .scrubber-meta span:nth-child(2) {
     display: none;
+  }
+  .panel.telemetry {
+    top: 64px;
+    right: 8px;
+    bottom: 12px;
   }
 }
 

@@ -773,8 +773,8 @@ function getOverviewPreset() {
   if (aspect < 1) {
     return { pos: new THREE.Vector3(0.0, 3.2, -24.0), target: new THREE.Vector3(0.0, 0.0, 0.0) };
   }
-  // Matches the user's preferred landscape phone framing ratio: full cabin cleanly clears top bar & bottom bar
-  return { pos: new THREE.Vector3(0.2, 1.5, -11.6), target: new THREE.Vector3(0.0, 0.18, 0.0) };
+  // Matches the user's preferred landscape phone framing ratio with maximum vertical space
+  return { pos: new THREE.Vector3(0.2, 1.35, -10.8), target: new THREE.Vector3(0.0, 0.08, 0.0) };
 }
 
 function setCameraPreset(mode) {
@@ -809,12 +809,15 @@ function wireEvents() {
     document.getElementById('btn-play').textContent = state.playing ? t('pause') : t('play');
   });
 
-  document.getElementById('btn-restart').addEventListener('click', () => {
-    state.elapsed = 0;
-    state.playing = true;
-    document.getElementById('btn-play').textContent = t('pause');
-    updateSimulationAt(0);
-  });
+  const btnRestart = document.getElementById('btn-restart');
+  if (btnRestart) {
+    btnRestart.addEventListener('click', () => {
+      state.elapsed = 0;
+      state.playing = true;
+      document.getElementById('btn-play').textContent = t('pause');
+      updateSimulationAt(0);
+    });
+  }
 
   document.getElementById('timeline').addEventListener('input', (e) => {
     const frac = Number(e.target.value) / 1000;
@@ -918,14 +921,21 @@ function wireEvents() {
     btn.addEventListener('click', () => applyCamAction(btn.dataset.camAct));
   });
 
-  // Request landscape orientation lock on mobile browsers that support it (Android Chrome/PWA)
-  const tryLandscapeLock = () => {
+  // Request fullscreen + landscape lock on mobile browsers (first user tap required by browser policy)
+  const tryMobileFullscreenAndLandscape = () => {
+    const isCompact = window.innerWidth <= 900 || window.innerHeight <= 540;
+    if (isCompact) {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && typeof el.requestFullscreen === 'function') {
+        el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      }
+    }
     if (screen.orientation && typeof screen.orientation.lock === 'function') {
       screen.orientation.lock('landscape').catch(() => {});
     }
   };
-  tryLandscapeLock();
-  window.addEventListener('pointerdown', tryLandscapeLock, { once: true, passive: true });
+  tryMobileFullscreenAndLandscape();
+  window.addEventListener('pointerdown', tryMobileFullscreenAndLandscape, { once: true, passive: true });
 
   const rotateOverlay = document.getElementById('rotate-overlay');
   const dismissRotate = document.getElementById('btn-dismiss-rotate');
