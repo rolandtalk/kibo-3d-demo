@@ -391,6 +391,123 @@ html, body {
   cursor: pointer;
 }
 
+/* Retractable Telemetry Toggle */
+.panel-toggle-btn {
+  position: fixed;
+  top: 120px;
+  right: 296px;
+  z-index: 12;
+  width: 26px;
+  height: 54px;
+  border-radius: 10px 0 0 10px;
+  background: var(--navy-glass);
+  border: 1px solid var(--border);
+  border-right: none;
+  color: #5eead4;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: -4px 6px 20px rgba(0, 0, 0, 0.3);
+  transition: right 0.25s ease, background 0.15s;
+}
+
+.panel-toggle-btn:hover {
+  background: rgba(13, 148, 136, 0.85);
+  color: #fff;
+}
+
+.panel-toggle-btn.collapsed {
+  right: 0;
+}
+
+.panel.telemetry {
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.panel.telemetry.collapsed {
+  transform: translateX(calc(100% + 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* On-screen Camera Move / Rotate Control Pad */
+.nav-pad {
+  position: fixed;
+  left: 16px;
+  bottom: 92px;
+  z-index: 10;
+  background: var(--navy-glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.nav-pad-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.nav-pad-title small {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.nav-pad-row {
+  display: flex;
+  gap: 4px;
+}
+
+.np-btn {
+  min-width: 34px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
+  color: #f1f5f9;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s;
+  user-select: none;
+}
+
+.np-btn.wide {
+  flex: 1;
+  font-size: 11px;
+  padding: 0 6px;
+}
+
+.np-btn:hover {
+  background: rgba(13, 148, 136, 0.38);
+  border-color: var(--teal-bright);
+}
+
+.np-btn:active {
+  background: var(--teal);
+  color: #fff;
+  transform: scale(0.96);
+}
+
+@media (max-width: 900px) {
+  .nav-pad {
+    bottom: 324px;
+  }
+  .panel-toggle-btn {
+    display: none;
+  }
+}
+
 /* Playback Bar */
 .playback-bar {
   position: fixed;

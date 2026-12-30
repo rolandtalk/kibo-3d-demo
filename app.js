@@ -92,6 +92,14 @@ camera.position.copy(CAMERA_PRESETS.overview.pos);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.07;
+controls.enableRotate = true;
+controls.enablePan = true;
+controls.screenSpacePanning = true;
+controls.enableZoom = true;
+controls.touches = {
+  ONE: THREE.TOUCH.ROTATE,
+  TWO: THREE.TOUCH.DOLLY_PAN,
+};
 controls.minDistance = 1.2;
 controls.maxDistance = 18;
 controls.target.copy(CAMERA_PRESETS.overview.target);
@@ -739,6 +747,51 @@ function wireEvents() {
   document.getElementById('tog-trail').addEventListener('change', (e) => {
     if (state.trailLine) state.trailLine.visible = e.target.checked;
     if (state.fullRouteLine) state.fullRouteLine.visible = e.target.checked;
+  });
+
+  // Retractable right-hand telemetry panel
+  const telPanel = document.getElementById('telemetry-panel');
+  const telToggle = document.getElementById('btn-panel-toggle');
+  telToggle.addEventListener('click', () => {
+    const collapsed = telPanel.classList.toggle('collapsed');
+    telToggle.classList.toggle('collapsed', collapsed);
+    telToggle.setAttribute('aria-expanded', String(!collapsed));
+    telToggle.textContent = collapsed ? '‹' : '›';
+  });
+
+  // On-screen camera move / rotate buttons (works on mouse & touchscreens)
+  const applyCamAction = (act) => {
+    if (state.cameraMode === 'chase' && act !== 'zoomIn' && act !== 'zoomOut') {
+      state.cameraMode = 'overview';
+      document.querySelectorAll('.cam-btn').forEach((b) => b.classList.toggle('active', b.dataset.cam === 'overview'));
+    }
+    const offset = camera.position.clone().sub(controls.target);
+    const sph = new THREE.Spherical().setFromVector3(offset);
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0).normalize();
+    const up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1).normalize();
+    const panStep = 0.45;
+    const rotStep = 0.18;
+
+    switch (act) {
+      case 'rotL': sph.theta += rotStep; break;
+      case 'rotR': sph.theta -= rotStep; break;
+      case 'rotU': sph.phi = Math.max(0.18, sph.phi - rotStep); break;
+      case 'rotD': sph.phi = Math.min(Math.PI - 0.18, sph.phi + rotStep); break;
+      case 'zoomIn': sph.radius = Math.max(controls.minDistance, sph.radius * 0.85); break;
+      case 'zoomOut': sph.radius = Math.min(controls.maxDistance, sph.radius * 1.18); break;
+      case 'panL': camera.position.addScaledVector(right, -panStep); controls.target.addScaledVector(right, -panStep); controls.update(); return;
+      case 'panR': camera.position.addScaledVector(right, panStep); controls.target.addScaledVector(right, panStep); controls.update(); return;
+      case 'panU': camera.position.addScaledVector(up, panStep); controls.target.addScaledVector(up, panStep); controls.update(); return;
+      case 'panD': camera.position.addScaledVector(up, -panStep); controls.target.addScaledVector(up, -panStep); controls.update(); return;
+      case 'reset': setCameraPreset('overview'); return;
+    }
+    offset.setFromSpherical(sph);
+    camera.position.copy(controls.target).add(offset);
+    controls.update();
+  };
+
+  document.querySelectorAll('[data-cam-act]').forEach((btn) => {
+    btn.addEventListener('click', () => applyCamAction(btn.dataset.camAct));
   });
 
   // Remark panel toggle

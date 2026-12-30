@@ -56,8 +56,33 @@
     </div>
   </header>
 
-  <!-- Right Telemetry Panel -->
-  <aside class="panel telemetry">
+  <!-- Floating Camera Touch / Mouse Control Pad (bottom-left above playback bar) -->
+  <div id="nav-pad" class="nav-pad" aria-label="視角與移動控制">
+    <div class="nav-pad-title">視角控制 <small>(滑鼠拖曳/滾輪亦可)</small></div>
+    <div class="nav-pad-row">
+      <button class="np-btn" data-cam-act="rotL" type="button" title="向左旋轉視角">↺</button>
+      <button class="np-btn" data-cam-act="rotU" type="button" title="向上旋轉視角">▲</button>
+      <button class="np-btn" data-cam-act="rotR" type="button" title="向右旋轉視角">↻</button>
+      <button class="np-btn" data-cam-act="zoomIn" type="button" title="放大">＋</button>
+    </div>
+    <div class="nav-pad-row">
+      <button class="np-btn" data-cam-act="panL" type="button" title="向左平移">←</button>
+      <button class="np-btn" data-cam-act="rotD" type="button" title="向下旋轉視角">▼</button>
+      <button class="np-btn" data-cam-act="panR" type="button" title="向右平移">→</button>
+      <button class="np-btn" data-cam-act="zoomOut" type="button" title="縮小">－</button>
+    </div>
+    <div class="nav-pad-row">
+      <button class="np-btn wide" data-cam-act="panU" type="button" title="向上平移">↑ 上移</button>
+      <button class="np-btn wide" data-cam-act="panD" type="button" title="向下平移">↓ 下移</button>
+      <button class="np-btn wide" data-cam-act="reset" type="button" title="重置視角">⌖ 重置</button>
+    </div>
+  </div>
+
+  <!-- Right Telemetry Panel (Retractable) -->
+  <button id="btn-panel-toggle" class="panel-toggle-btn" type="button" aria-expanded="true" aria-controls="telemetry-panel" title="收合 / 展開遙測面板">
+    ›
+  </button>
+  <aside id="telemetry-panel" class="panel telemetry">
     <div class="panel-title">
       <span>即時飛行遙測</span>
       <span id="status-pill" class="status-pill">飛行中</span>
