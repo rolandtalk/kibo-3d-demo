@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { initPropulsionLab } from './propulsion-lab.js?v=20261230m';
-import { initI18n, t } from './i18n.js?v=20261230k';
+import { initI18n, t } from './i18n.js?v=20261230s';
 
 // Illustrative flight routes mapped onto the official Kibo-RPC 7th AR marker coordinates.
 // Durations and checkpoint counts match the Yongqing High School poster findings.
@@ -901,6 +901,23 @@ function wireEvents() {
   document.querySelectorAll('[data-cam-act]').forEach((btn) => {
     btn.addEventListener('click', () => applyCamAction(btn.dataset.camAct));
   });
+
+  // Request landscape orientation lock on mobile browsers that support it (Android Chrome/PWA)
+  const tryLandscapeLock = () => {
+    if (screen.orientation && typeof screen.orientation.lock === 'function') {
+      screen.orientation.lock('landscape').catch(() => {});
+    }
+  };
+  tryLandscapeLock();
+  window.addEventListener('pointerdown', tryLandscapeLock, { once: true, passive: true });
+
+  const rotateOverlay = document.getElementById('rotate-overlay');
+  const dismissRotate = document.getElementById('btn-dismiss-rotate');
+  if (dismissRotate && rotateOverlay) {
+    dismissRotate.addEventListener('click', () => {
+      rotateOverlay.classList.add('dismissed');
+    });
+  }
 
   // Remark panel toggle
   const remarkModal = document.getElementById('remark-modal');

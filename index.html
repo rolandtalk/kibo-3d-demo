@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kibo-RPC 3D 飛行模擬展示｜永慶高中 大數據分析課程</title>
-  <link rel="stylesheet" href="./styles.css?v=20261230r" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b2545" />
+  <link rel="stylesheet" href="./styles.css?v=20261230s" />
   <script type="importmap">
     {
       "imports": {
@@ -442,12 +446,22 @@
     </div>
   </div>
 
+  <!-- Portrait Phone Rotate-to-Landscape Prompt -->
+  <div id="rotate-overlay" class="rotate-overlay" role="dialog" aria-modal="true" aria-label="Rotate to Landscape">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱↻</div>
+      <h2 data-i18n="rotateTitle">請將手機橫放以獲得最佳 3D 體驗</h2>
+      <p data-i18n="rotateDesc">本展示預設以橫向模式瀏覽；Android 瀏覽器支援自動鎖定橫向，iOS Safari 請旋轉手機。</p>
+      <button id="btn-dismiss-rotate" class="pb-btn primary" type="button" data-i18n="rotateDismiss">仍以直式瀏覽</button>
+    </div>
+  </div>
+
   <!-- Loading Overlay -->
   <div id="loading" class="loading">
     <div class="spinner"></div>
     <p>正在載入 Kibo 實驗艙與官方 AR 標記貼圖...</p>
   </div>
 
-  <script type="module" src="./app.js?v=20261230r"></script>
+  <script type="module" src="./app.js?v=20261230s"></script>
 </body>
 </html>

@@ -115,6 +115,9 @@ export const I18N = {
     copy: '複製',
     copied: '已複製 ✓',
     remarkNote: 'AR 標記（#1–#12）位置、四元數、官方貼圖與 SafeArea 邊界皆直接取自 Kibo-RPC 7th 模擬器（krpc7th-simulator.tar.gz）。飛行軌跡為依海報紀錄之時間與檢查點數所重建的示意路徑。',
+    rotateTitle: '請將手機橫放以獲得最佳 3D 體驗',
+    rotateDesc: '本展示預設以橫向模式瀏覽；Android 瀏覽器支援自動鎖定橫向，iOS Safari 請旋轉手機。',
+    rotateDismiss: '仍以直式瀏覽',
     fanNames: ['F1 前上右', 'F2 前上左', 'F3 前下右', 'F4 前下左', 'F5 後上右', 'F6 後上左', 'F7 後下右', 'F8 後下左'],
     maneuvers: {
       hover: ['微重力待機懸停', '在 Kibo 太空站微重力（0g）環境下，不需要抵抗地心引力！風扇只需靜音待機即可原地漂浮。'],
@@ -246,6 +249,9 @@ export const I18N = {
     copy: 'Copy',
     copied: 'Copied ✓',
     remarkNote: 'AR markers (#1–#12) positions, quaternions, official textures, and SafeArea bounds come directly from Kibo-RPC 7th simulator (krpc7th-simulator.tar.gz). Flight paths are illustrative reconstructions matching the poster stats.',
+    rotateTitle: 'Please Rotate Your Phone to Landscape',
+    rotateDesc: 'This 3D demo is designed for landscape mode. Android browsers attempt auto-lock; on iOS Safari please rotate your device.',
+    rotateDismiss: 'Continue in Portrait',
     fanNames: ['F1 F-U-R', 'F2 F-U-L', 'F3 F-D-R', 'F4 F-D-L', 'F5 B-U-R', 'F6 B-U-L', 'F7 B-D-R', 'F8 B-D-L'],
     maneuvers: {
       hover: ['Microgravity Hover', 'In Kibo’s 0g environment there is no weight to fight — fans stay nearly idle to float quietly.'],
@@ -377,6 +383,9 @@ export const I18N = {
     copy: '복사',
     copied: '복사됨 ✓',
     remarkNote: 'AR 마커(#1–#12) 위치, 쿼터니언, 공식 텍스처와 SafeArea 경계는 Kibo-RPC 7th 시뮬레이터(krpc7th-simulator.tar.gz)에서 직접 가져왔습니다. 비행 경로는 포스터 기록을 바탕으로 재구성한 예시입니다.',
+    rotateTitle: '가로 모드로 휴대폰을 돌려주세요',
+    rotateDesc: '이 3D 데모는 가로 화면에 최적화되어 있습니다. Android는 자동 고정을 시도하며, iOS Safari에서는 기기를 돌려주세요.',
+    rotateDismiss: '세로 모드로 계속 보기',
     fanNames: ['F1 전상우', 'F2 전상좌', 'F3 전하우', 'F4 전하좌', 'F5 후상우', 'F6 후상좌', 'F7 후하우', 'F8 후하좌'],
     maneuvers: {
       hover: ['미세중력 호버링', 'Kibo 0g 환경에서는 중력을 이길 필요가 없어 팬이 조용히 대기하며 떠 있습니다.'],

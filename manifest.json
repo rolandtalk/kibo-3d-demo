@@ -1,0 +1,9 @@
+{
+  "name": "Kibo-RPC 3D 飛行模擬展示",
+  "short_name": "Kibo 3D",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#071426",
+  "theme_color": "#0b2545"
+}
