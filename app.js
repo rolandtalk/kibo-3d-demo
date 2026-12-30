@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { initPropulsionLab } from './propulsion-lab.js';
 
 // Illustrative flight routes mapped onto the official Kibo-RPC 7th AR marker coordinates.
 // Durations and checkpoint counts match the Yongqing High School poster findings.
@@ -812,6 +813,7 @@ async function init() {
   buildIntBall2();
   buildRouteForRun('run253');
   wireEvents();
+  initPropulsionLab();
 
   document.getElementById('loading').classList.add('hidden');
   lastTime = performance.now();
