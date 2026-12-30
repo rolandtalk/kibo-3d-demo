@@ -637,10 +637,10 @@ function renderCheckpointChips() {
   }
 }
 
-function updateSimulationAt(t) {
+function updateSimulationAt(timeSec) {
   if (!state.route || !state.robot) return;
   const { run, curve, stops, sampleCount } = state.route;
-  const progress = THREE.MathUtils.clamp(t / run.duration, 0, 1);
+  const progress = THREE.MathUtils.clamp(timeSec / run.duration, 0, 1);
 
   const pos = curve.getPointAt(progress);
   state.robot.position.copy(pos);
@@ -703,8 +703,8 @@ function updateSimulationAt(t) {
   }
 
   // Update HUD text
-  document.getElementById('hud-time').textContent = t.toFixed(1);
-  document.getElementById('pb-current').textContent = `${t.toFixed(1)}s`;
+  document.getElementById('hud-time').textContent = timeSec.toFixed(1);
+  document.getElementById('pb-current').textContent = `${timeSec.toFixed(1)}s`;
   document.getElementById('hud-cp').textContent = `${passedSet.size}`;
   document.getElementById('hud-pos').textContent = `${pos.x.toFixed(2)}, ${pos.y.toFixed(2)}, ${pos.z.toFixed(2)}`;
   document.getElementById('timeline').value = Math.round(progress * 1000);
