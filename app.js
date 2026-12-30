@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { initPropulsionLab } from './propulsion-lab.js?v=20261230f';
+import { initPropulsionLab } from './propulsion-lab.js?v=20261230i';
 
 // Illustrative flight routes mapped onto the official Kibo-RPC 7th AR marker coordinates.
 // Durations and checkpoint counts match the Yongqing High School poster findings.
@@ -397,51 +397,110 @@ function buildMarkers(markersCfg) {
 
 function buildIntBall2() {
   const robot = new THREE.Group();
+  const r = 0.14;
 
-  // Outer white spherical shell (JAXA Int-Ball2 diameter ~0.2m; slightly boosted to 0.13m radius for readability)
+  // White spherical body shell (JAXA Int-Ball2)
   const body = new THREE.Mesh(
-    new THREE.SphereGeometry(0.13, 32, 24),
-    new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25, metalness: 0.15 })
+    new THREE.SphereGeometry(r, 36, 28),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.24, metalness: 0.12 })
   );
   body.castShadow = true;
   robot.add(body);
 
-  // Dark horizontal band around camera visor
-  const band = new THREE.Mesh(
-    new THREE.TorusGeometry(0.128, 0.012, 12, 36),
-    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.6 })
+  // Glossy black curved front faceplate wrapping the twin eyes (Spherical patch facing +Z)
+  const faceplateMat = new THREE.MeshStandardMaterial({
+    color: 0x050911,
+    roughness: 0.14,
+    metalness: 0.72,
+  });
+  const faceplate = new THREE.Mesh(
+    new THREE.SphereGeometry(r + 0.0025, 32, 24, -Math.PI * 0.34, Math.PI * 0.68, Math.PI * 0.27, Math.PI * 0.44),
+    faceplateMat
   );
-  band.rotation.y = Math.PI / 2;
-  robot.add(band);
+  faceplate.rotation.y = Math.PI / 2;
+  robot.add(faceplate);
 
-  // Glowing LED ring (status indicator)
-  const ledMat = new THREE.MeshBasicMaterial({ color: 0x14b8a6 });
-  const ledRing = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.011, 12, 32), ledMat);
-  ledRing.position.z = 0.115; // local +Z = forward camera direction
-  robot.add(ledRing);
-
-  // Main camera visor + lens
-  const visor = new THREE.Mesh(
-    new THREE.CircleGeometry(0.056, 24),
-    new THREE.MeshStandardMaterial({ color: 0x020617, roughness: 0.1, metalness: 0.9 })
+  // Crown & chin dark center notch (matches real JAXA Int-Ball2 silhouette)
+  const crownTrim = new THREE.Mesh(
+    new THREE.SphereGeometry(r + 0.002, 20, 16, -Math.PI * 0.13, Math.PI * 0.26, Math.PI * 0.06, Math.PI * 0.26),
+    faceplateMat
   );
-  visor.position.z = 0.122;
-  robot.add(visor);
+  crownTrim.rotation.y = Math.PI / 2;
+  robot.add(crownTrim);
 
-  const lens = new THREE.Mesh(
-    new THREE.CircleGeometry(0.022, 20),
-    new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+  // Subtle horizontal black band wrapping rear shell
+  const rearBand = new THREE.Mesh(
+    new THREE.TorusGeometry(r - 0.001, 0.009, 10, 40),
+    new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.35, metalness: 0.55 })
   );
-  lens.position.z = 0.124;
-  robot.add(lens);
+  rearBand.rotation.x = Math.PI / 2;
+  robot.add(rearBand);
 
-  // Small blue thruster fan pods on sides
-  const podMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.4, metalness: 0.5 });
+  // Iconic TWIN glowing blue LED eye-like camera rings (left & right on +Z face)
+  const ledMat = new THREE.MeshBasicMaterial({ color: 0x4f8cff });
+  const eyeSocketMat = new THREE.MeshStandardMaterial({ color: 0x02040a, roughness: 0.08, metalness: 0.92 });
+  const eyeGlassMat = new THREE.MeshStandardMaterial({ color: 0x0b1630, roughness: 0.05, metalness: 0.95 });
+
   for (const sx of [-1, 1]) {
-    const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.03, 16), podMat);
-    pod.rotation.z = Math.PI / 2;
-    pod.position.set(sx * 0.128, 0, -0.02);
-    robot.add(pod);
+    const eyeGroup = new THREE.Group();
+    const eyePos = new THREE.Vector3(sx * 0.058, 0.008, 0.128).normalize().multiplyScalar(r + 0.004);
+    eyeGroup.position.copy(eyePos);
+    eyeGroup.lookAt(eyePos.clone().multiplyScalar(2));
+
+    // Recessed glossy black bezel
+    const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.039, 0.012, 28), eyeSocketMat);
+    socket.rotation.x = Math.PI / 2;
+    socket.position.z = -0.003;
+    eyeGroup.add(socket);
+
+    // Outer glowing blue LED halo ring
+    const ledRing = new THREE.Mesh(new THREE.TorusGeometry(0.029, 0.0052, 12, 32), ledMat);
+    ledRing.position.z = 0.0035;
+    eyeGroup.add(ledRing);
+
+    // Inner dark lens pupil
+    const pupil = new THREE.Mesh(new THREE.CircleGeometry(0.022, 24), eyeGlassMat);
+    pupil.position.z = 0.004;
+    eyeGroup.add(pupil);
+
+    // Tiny glossy specular glint inside lens
+    const glint = new THREE.Mesh(
+      new THREE.CircleGeometry(0.005, 12),
+      new THREE.MeshBasicMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.85 })
+    );
+    glint.position.set(0.007, 0.008, 0.005);
+    eyeGroup.add(glint);
+
+    robot.add(eyeGroup);
+  }
+
+  // Subtle central camera lens between the two eyes
+  const centerCam = new THREE.Mesh(new THREE.CircleGeometry(0.014, 18), eyeSocketMat);
+  centerCam.position.set(0, 0.004, r + 0.004);
+  robot.add(centerCam);
+  const centerDot = new THREE.Mesh(new THREE.CircleGeometry(0.005, 14), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+  centerDot.position.set(0, 0.004, r + 0.005);
+  robot.add(centerDot);
+
+  // Side recessed fan intake grilles (matches real photo side circular vents)
+  const grilleOuterMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.5 });
+  const grilleRingMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.2 });
+  for (const sx of [-1, 1]) {
+    const grille = new THREE.Group();
+    const gp = new THREE.Vector3(sx * r, -0.022, -0.012).normalize().multiplyScalar(r + 0.001);
+    grille.position.copy(gp);
+    grille.lookAt(gp.clone().multiplyScalar(2));
+
+    const outer = new THREE.Mesh(new THREE.CircleGeometry(0.052, 24), grilleRingMat);
+    grille.add(outer);
+    const inner = new THREE.Mesh(new THREE.CircleGeometry(0.044, 24), grilleOuterMat);
+    inner.position.z = 0.001;
+    grille.add(inner);
+    const slitRing = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.004, 8, 20), grilleRingMat);
+    slitRing.position.z = 0.002;
+    grille.add(slitRing);
+
+    robot.add(grille);
   }
 
   // Camera scanning beam cone (points along +Z)

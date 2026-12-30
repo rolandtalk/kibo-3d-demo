@@ -221,29 +221,84 @@ export function initPropulsionLab() {
     );
     ib2Group.add(wire);
 
-    // Iconic twin blue LED "eyes" on front face (+Z) matching the real JAXA photo
-    const visor = new THREE.Mesh(
-      new THREE.CircleGeometry(0.42, 28),
-      new THREE.MeshStandardMaterial({ color: 0x020617, roughness: 0.15, metalness: 0.85, side: THREE.DoubleSide })
+    // Glossy black curved front faceplate matching the real Int-Ball2 photo
+    const faceplateMat = new THREE.MeshStandardMaterial({
+      color: 0x050911,
+      roughness: 0.14,
+      metalness: 0.72,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.92,
+    });
+    const faceplate = new THREE.Mesh(
+      new THREE.SphereGeometry(0.958, 36, 24, -Math.PI * 0.34, Math.PI * 0.68, Math.PI * 0.27, Math.PI * 0.44),
+      faceplateMat
     );
-    visor.position.set(0, 0.02, 0.88);
-    ib2Group.add(visor);
+    faceplate.rotation.y = Math.PI / 2;
+    ib2Group.add(faceplate);
 
-    for (const sx of [-0.22, 0.22]) {
+    // Crown dark notch over top forehead
+    const crownTrim = new THREE.Mesh(
+      new THREE.SphereGeometry(0.957, 20, 14, -Math.PI * 0.13, Math.PI * 0.26, Math.PI * 0.06, Math.PI * 0.26),
+      faceplateMat
+    );
+    crownTrim.rotation.y = Math.PI / 2;
+    ib2Group.add(crownTrim);
+
+    // Iconic TWIN glowing blue LED eye-like camera rings mounted on sphere curvature
+    const eyeSocketMat = new THREE.MeshStandardMaterial({ color: 0x02040a, roughness: 0.08, metalness: 0.92 });
+    const eyeGlassMat = new THREE.MeshStandardMaterial({ color: 0x0b1630, roughness: 0.04, metalness: 0.95 });
+    for (const sx of [-1, 1]) {
+      const eyeGroup = new THREE.Group();
+      const eyePos = new THREE.Vector3(sx * 0.39, 0.06, 0.87).normalize().multiplyScalar(0.962);
+      eyeGroup.position.copy(eyePos);
+      eyeGroup.lookAt(eyePos.clone().multiplyScalar(2));
+
+      const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.07, 32), eyeSocketMat);
+      socket.rotation.x = Math.PI / 2;
+      socket.position.z = -0.02;
+      eyeGroup.add(socket);
+
       const eyeRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.11, 0.022, 12, 28),
-        new THREE.MeshBasicMaterial({ color: 0x3b82f6 })
+        new THREE.TorusGeometry(0.178, 0.032, 16, 40),
+        new THREE.MeshBasicMaterial({ color: 0x4f8cff })
       );
-      eyeRing.position.set(sx, 0.03, 0.90);
-      ib2Group.add(eyeRing);
+      eyeRing.position.z = 0.022;
+      eyeGroup.add(eyeRing);
+
+      // Soft outer halo glow
+      const halo = new THREE.Mesh(
+        new THREE.TorusGeometry(0.18, 0.055, 12, 36),
+        new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.28, depthWrite: false })
+      );
+      halo.position.z = 0.018;
+      eyeGroup.add(halo);
+
+      // Dark glossy lens pupil
+      const pupil = new THREE.Mesh(new THREE.CircleGeometry(0.138, 28), eyeGlassMat);
+      pupil.position.z = 0.024;
+      eyeGroup.add(pupil);
+
+      // Tiny bright reflection glint inside lens
+      const glint = new THREE.Mesh(
+        new THREE.CircleGeometry(0.032, 14),
+        new THREE.MeshBasicMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.85 })
+      );
+      glint.position.set(0.045, 0.05, 0.028);
+      eyeGroup.add(glint);
+
+      ib2Group.add(eyeGroup);
     }
 
-    // Center camera lens
+    // Center main optical camera lens between the two eyes
+    const camBezel = new THREE.Mesh(new THREE.CircleGeometry(0.088, 24), eyeSocketMat);
+    camBezel.position.set(0, 0.03, 0.968);
+    ib2Group.add(camBezel);
     const camLens = new THREE.Mesh(
-      new THREE.CircleGeometry(0.065, 20),
+      new THREE.CircleGeometry(0.042, 20),
       new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
     );
-    camLens.position.set(0, 0.03, 0.91);
+    camLens.position.set(0, 0.03, 0.972);
     ib2Group.add(camLens);
 
     // Build 8 internal ducted fans
