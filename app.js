@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { initPropulsionLab } from './propulsion-lab.js?v=20261230m';
-import { initI18n, t } from './i18n.js?v=20261230s';
+import { initI18n, t } from './i18n.js?v=20261230v';
 
 // Illustrative flight routes mapped onto the official Kibo-RPC 7th AR marker coordinates.
 // Durations and checkpoint counts match the Yongqing High School poster findings.
@@ -944,6 +944,64 @@ function wireEvents() {
       rotateOverlay.classList.add('dismissed');
     });
   }
+
+  // Swipe down from top edge (pull-to-refresh gesture) resets to default display
+  const showResetToast = () => {
+    let toast = document.getElementById('reset-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'reset-toast';
+      toast.className = 'reset-toast';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = t('resetToast');
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 1600);
+  };
+
+  const resetToDefaultDisplay = () => {
+    setCameraPreset('overview');
+    const isCompact = window.innerWidth <= 900 || window.innerHeight <= 540;
+    if (isCompact) {
+      setPanelCollapsed(true);
+      setNavPadCollapsed(true);
+    } else {
+      setPanelCollapsed(false);
+    }
+    document.getElementById('remark-modal')?.classList.add('hidden');
+    document.getElementById('lab-modal')?.classList.add('hidden');
+    state.elapsed = 0;
+    state.playing = true;
+    document.getElementById('btn-play').textContent = t('pause');
+    updateSimulationAt(0);
+    showResetToast();
+  };
+
+  let swipeStartY = null;
+  let swipeStartX = null;
+  window.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    const touch = e.touches[0];
+    // Only arm pull-to-reset when starting near the top edge so normal 3D orbit drag is unaffected
+    if (touch.clientY <= 84) {
+      swipeStartY = touch.clientY;
+      swipeStartX = touch.clientX;
+    } else {
+      swipeStartY = null;
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchend', (e) => {
+    if (swipeStartY === null || e.changedTouches.length !== 1) return;
+    const touch = e.changedTouches[0];
+    const dy = touch.clientY - swipeStartY;
+    const dx = Math.abs(touch.clientX - swipeStartX);
+    swipeStartY = null;
+    if (dy >= 85 && dy > dx * 1.4) {
+      resetToDefaultDisplay();
+    }
+  }, { passive: true });
 
   // Remark panel toggle
   const remarkModal = document.getElementById('remark-modal');
