@@ -6,6 +6,9 @@
 - **Host:** `ropitwo` (Cloudflare Tunnel · `127.0.0.1:18796`)
 - **Repository:** https://github.com/rolandtalk/kibo-3d-demo
 - **Chat ID:** `dabcdc6f-4e97-4412-b0fd-d2e665a93d5b`
+- **Inspired by:** 永慶高中 高二義 第四組
+- **Original KIBO-RPC Site:** https://jaxa.krpc.jp/download
+- **Poster PDF:** [`assets/docs/yongqing-kibo-poster.pdf`](assets/docs/yongqing-kibo-poster.pdf)
 
 ## Features
 - Official Kibo-RPC 7th ROS coordinate system, `SafeArea` bounds (`0.2–7.0m × -0.8–0.85m × 0–1.68m`), and all 12 AR markers (`assets/area_config.json` + `assets/textures/ARmarker1.png`–`ARmarker12.png`).

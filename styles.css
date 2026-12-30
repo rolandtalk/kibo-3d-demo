@@ -486,6 +486,7 @@ html, body {
   flex: 1;
   font-size: 11px;
   padding: 0 6px;
+  white-space: nowrap;
 }
 
 .np-btn:hover {
@@ -996,6 +997,84 @@ html, body {
   .photo-card.featured img {
     height: 210px;
   }
+}
+
+.pdf-trigger {
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  color: #e0f2fe;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.pdf-trigger:hover {
+  background: rgba(2, 132, 199, 0.85);
+  color: #fff;
+  border-color: #bae6fd;
+}
+
+.remark-poster-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.remark-poster-card:hover {
+  border-color: #5eead4;
+  background: rgba(13, 148, 136, 0.15);
+}
+
+.remark-poster-card img {
+  width: 48px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.remark-poster-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.remark-poster-meta strong {
+  font-size: 12px;
+  color: #f1f5f9;
+}
+
+.remark-poster-meta span {
+  font-size: 11px;
+  color: #5eead4;
+  font-weight: 600;
+}
+
+.lab-card {
+  scrollbar-color: rgba(94, 234, 212, 0.4) rgba(7, 22, 42, 0.6);
+  scrollbar-width: thin;
+}
+
+.remark-card {
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-color: rgba(94, 234, 212, 0.4) rgba(7, 22, 42, 0.6);
+  scrollbar-width: thin;
+}
+
+.panel.telemetry {
+  scrollbar-color: rgba(94, 234, 212, 0.35) transparent;
+  scrollbar-width: thin;
 }
 
 /* Remark Modal */
