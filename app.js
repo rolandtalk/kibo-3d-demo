@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { initPropulsionLab } from './propulsion-lab.js?v=20261230k';
+import { initPropulsionLab } from './propulsion-lab.js?v=20261230m';
 import { initI18n, t } from './i18n.js?v=20261230k';
 
 // Illustrative flight routes mapped onto the official Kibo-RPC 7th AR marker coordinates.

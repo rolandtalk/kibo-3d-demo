@@ -467,7 +467,28 @@ export function initPropulsionLab() {
     if (!animId) animId = requestAnimationFrame(loop);
   }
 
+  function stopAllVideos() {
+    modal.querySelectorAll('iframe').forEach((iframe) => {
+      try {
+        iframe.contentWindow?.postMessage(
+          JSON.stringify({ event: 'command', func: 'mute', args: [] }),
+          '*'
+        );
+        iframe.contentWindow?.postMessage(
+          JSON.stringify({ event: 'command', func: 'stopVideo', args: [] }),
+          '*'
+        );
+      } catch {
+        // Ignore cross-origin messaging errors
+      }
+      // Resetting src guarantees playback halts immediately across all browsers
+      const src = iframe.getAttribute('src');
+      if (src) iframe.setAttribute('src', src);
+    });
+  }
+
   function closeLab() {
+    stopAllVideos();
     modal.classList.add('hidden');
   }
 
@@ -520,6 +541,7 @@ export function initPropulsionLab() {
   document.querySelectorAll('.lab-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.tab;
+      if (target !== 'videos') stopAllVideos();
       document.querySelectorAll('.lab-tab').forEach((t) => t.classList.toggle('active', t === tab));
       document.querySelectorAll('.lab-pane').forEach((p) => p.classList.toggle('active', p.dataset.pane === target));
       if (target === 'xray') {
