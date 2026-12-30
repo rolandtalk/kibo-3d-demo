@@ -800,24 +800,28 @@ function wireEvents() {
     btn.addEventListener('click', () => {
       buildRouteForRun(btn.dataset.run);
       state.playing = true;
-      document.getElementById('btn-play').textContent = t('pause');
+      const btnPlay = document.getElementById('btn-play');
+      if (btnPlay) btnPlay.textContent = t('pause');
     });
   });
 
-  document.getElementById('btn-play').addEventListener('click', () => {
-    state.playing = !state.playing;
-    if (state.playing && state.elapsed >= state.route.run.duration) {
-      state.elapsed = 0;
-    }
-    document.getElementById('btn-play').textContent = state.playing ? t('pause') : t('play');
-  });
+  const btnPlayEl = document.getElementById('btn-play');
+  if (btnPlayEl) {
+    btnPlayEl.addEventListener('click', () => {
+      state.playing = !state.playing;
+      if (state.playing && state.elapsed >= state.route.run.duration) {
+        state.elapsed = 0;
+      }
+      btnPlayEl.textContent = state.playing ? t('pause') : t('play');
+    });
+  }
 
   const btnRestart = document.getElementById('btn-restart');
   if (btnRestart) {
     btnRestart.addEventListener('click', () => {
       state.elapsed = 0;
       state.playing = true;
-      document.getElementById('btn-play').textContent = t('pause');
+      if (btnPlayEl) btnPlayEl.textContent = t('pause');
       updateSimulationAt(0);
     });
   }
@@ -980,7 +984,8 @@ function wireEvents() {
     document.getElementById('lab-modal')?.classList.add('hidden');
     state.elapsed = 0;
     state.playing = true;
-    document.getElementById('btn-play').textContent = t('pause');
+    const bp = document.getElementById('btn-play');
+    if (bp) bp.textContent = t('pause');
     updateSimulationAt(0);
     showResetToast();
   };
@@ -1105,7 +1110,8 @@ function animate(now) {
     if (state.elapsed >= state.route.run.duration) {
       state.elapsed = state.route.run.duration;
       state.playing = false;
-      document.getElementById('btn-play').textContent = t('play');
+      const bp = document.getElementById('btn-play');
+      if (bp) bp.textContent = t('play');
     }
     updateSimulationAt(state.elapsed);
   }
@@ -1139,7 +1145,8 @@ async function init() {
   window.addEventListener('kibo-lang-change', () => {
     if (state.cabinLabels[0]) state.cabinLabels[0].el.textContent = t('bay0Label');
     if (state.cabinLabels[1]) state.cabinLabels[1].el.textContent = t('airlockLabel');
-    document.getElementById('btn-play').textContent = state.playing ? t('pause') : t('play');
+    const bp = document.getElementById('btn-play');
+    if (bp) bp.textContent = state.playing ? t('pause') : t('play');
     if (state.route) {
       document.getElementById('run-note').textContent = t(`${state.currentRunKey}Note`);
       document.getElementById('hud-total').textContent = t('secTargetFmt')(state.route.run.duration, state.route.run.targetCount);
