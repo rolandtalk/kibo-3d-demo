@@ -1474,7 +1474,56 @@ html[lang="en"] .nav-pad.collapsed .nav-pad-title {
   to { transform: rotate(360deg); }
 }
 
-/* Reset-to-default swipe toast */
+/* Bottom-right Floating Refresh / Reset Button */
+.reset-fab {
+  position: fixed;
+  right: 308px;
+  bottom: 92px;
+  z-index: 14;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--navy-glass);
+  border: 1px solid rgba(94, 234, 212, 0.55);
+  color: #5eead4;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: right 0.25s ease, transform 0.16s ease, background 0.16s ease;
+}
+
+.panel-toggle-btn.collapsed ~ .reset-fab,
+body.panel-is-collapsed .reset-fab {
+  right: 16px;
+}
+
+.reset-fab:hover {
+  background: var(--teal);
+  color: #fff;
+  transform: rotate(-35deg) scale(1.06);
+}
+
+.reset-fab:active {
+  transform: rotate(-120deg) scale(0.95);
+}
+
+@media (max-width: 900px), (max-height: 540px) {
+  .reset-fab {
+    right: 12px;
+    bottom: 12px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+}
+
+/* Reset-to-default toast */
 .reset-toast {
   position: fixed;
   top: 74px;

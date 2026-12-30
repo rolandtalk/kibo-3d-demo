@@ -853,6 +853,7 @@ function wireEvents() {
   const setPanelCollapsed = (collapsed) => {
     telPanel.classList.toggle('collapsed', collapsed);
     telToggle.classList.toggle('collapsed', collapsed);
+    document.body.classList.toggle('panel-is-collapsed', collapsed);
     telToggle.setAttribute('aria-expanded', String(!collapsed));
     telToggle.textContent = collapsed ? '‹' : '›';
   };
@@ -945,7 +946,7 @@ function wireEvents() {
     });
   }
 
-  // Swipe down from top edge (pull-to-refresh gesture) resets to default display
+  // Bottom-right refresh / reset button restores default display
   const showResetToast = () => {
     let toast = document.getElementById('reset-toast');
     if (!toast) {
@@ -978,30 +979,7 @@ function wireEvents() {
     showResetToast();
   };
 
-  let swipeStartY = null;
-  let swipeStartX = null;
-  window.addEventListener('touchstart', (e) => {
-    if (e.touches.length !== 1) return;
-    const touch = e.touches[0];
-    // Only arm pull-to-reset when starting near the top edge so normal 3D orbit drag is unaffected
-    if (touch.clientY <= 84) {
-      swipeStartY = touch.clientY;
-      swipeStartX = touch.clientX;
-    } else {
-      swipeStartY = null;
-    }
-  }, { passive: true });
-
-  window.addEventListener('touchend', (e) => {
-    if (swipeStartY === null || e.changedTouches.length !== 1) return;
-    const touch = e.changedTouches[0];
-    const dy = touch.clientY - swipeStartY;
-    const dx = Math.abs(touch.clientX - swipeStartX);
-    swipeStartY = null;
-    if (dy >= 85 && dy > dx * 1.4) {
-      resetToDefaultDisplay();
-    }
-  }, { passive: true });
+  document.getElementById('btn-reset-default')?.addEventListener('click', resetToDefaultDisplay);
 
   // Remark panel toggle
   const remarkModal = document.getElementById('remark-modal');
