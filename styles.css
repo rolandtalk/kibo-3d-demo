@@ -432,12 +432,19 @@ html, body {
   pointer-events: none;
 }
 
-/* On-screen Camera Move / Rotate Control Pad */
-.nav-pad {
+/* Bottom-left dock holding 視角控制 pad and Int-Ball2 構造 card */
+.bottom-left-dock {
   position: fixed;
   left: 16px;
   bottom: 92px;
   z-index: 10;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+/* On-screen Camera Move / Rotate Control Pad */
+.nav-pad {
   background: var(--navy-glass);
   border: 1px solid var(--border);
   backdrop-filter: blur(12px);
@@ -447,6 +454,51 @@ html, body {
   flex-direction: column;
   gap: 5px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.structure-card {
+  background: var(--navy-glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  width: 158px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.lab-trigger-card {
+  flex: 1;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.94), rgba(217, 119, 6, 0.96));
+  border: 1px solid rgba(253, 230, 138, 0.8);
+  color: #0b1220;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 10px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  transition: all 0.14s ease;
+}
+
+.lab-trigger-card:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.lab-trigger-card:active {
+  transform: scale(0.97);
+}
+
+.structure-meta {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.3;
 }
 
 .nav-pad-title {
@@ -501,7 +553,7 @@ html, body {
 }
 
 @media (max-width: 900px) {
-  .nav-pad {
+  .bottom-left-dock {
     bottom: 324px;
   }
   .panel-toggle-btn {

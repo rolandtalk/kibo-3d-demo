@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kibo-RPC 3D 飛行模擬展示｜永慶高中 大數據分析課程</title>
-  <link rel="stylesheet" href="./styles.css?v=20261230f" />
+  <link rel="stylesheet" href="./styles.css?v=20261230g" />
   <script type="importmap">
     {
       "imports": {
@@ -24,9 +24,6 @@
       <div class="brand-top">
         <span class="badge">永慶高中｜大數據分析課程</span>
         <div class="brand-actions">
-          <button id="btn-lab" class="lab-trigger" type="button" aria-haspopup="dialog" aria-controls="lab-modal">
-            Int-Ball2 構造
-          </button>
           <a href="./assets/docs/yongqing-kibo-poster.pdf" target="_blank" rel="noopener noreferrer" class="pdf-trigger">
             📄 海報 PDF
           </a>
@@ -59,25 +56,35 @@
     </div>
   </header>
 
-  <!-- Floating Camera Touch / Mouse Control Pad (bottom-left above playback bar) -->
-  <div id="nav-pad" class="nav-pad" aria-label="視角與移動控制">
-    <div class="nav-pad-title">視角控制 <small>(滑鼠拖曳/滾輪亦可)</small></div>
-    <div class="nav-pad-row">
-      <button class="np-btn" data-cam-act="rotL" type="button" title="向左旋轉視角">↺</button>
-      <button class="np-btn" data-cam-act="rotU" type="button" title="向上旋轉視角">▲</button>
-      <button class="np-btn" data-cam-act="rotR" type="button" title="向右旋轉視角">↻</button>
-      <button class="np-btn" data-cam-act="zoomIn" type="button" title="放大">＋</button>
+  <!-- Floating Camera Pad + Int-Ball2 構造 Card (bottom-left above playback bar) -->
+  <div class="bottom-left-dock">
+    <div id="nav-pad" class="nav-pad" aria-label="視角與移動控制">
+      <div class="nav-pad-title">視角控制 <small>(滑鼠拖曳/滾輪亦可)</small></div>
+      <div class="nav-pad-row">
+        <button class="np-btn" data-cam-act="rotL" type="button" title="向左旋轉視角">↺</button>
+        <button class="np-btn" data-cam-act="rotU" type="button" title="向上旋轉視角">▲</button>
+        <button class="np-btn" data-cam-act="rotR" type="button" title="向右旋轉視角">↻</button>
+        <button class="np-btn" data-cam-act="zoomIn" type="button" title="放大">＋</button>
+      </div>
+      <div class="nav-pad-row">
+        <button class="np-btn" data-cam-act="panL" type="button" title="向左平移">←</button>
+        <button class="np-btn" data-cam-act="rotD" type="button" title="向下旋轉視角">▼</button>
+        <button class="np-btn" data-cam-act="panR" type="button" title="向右平移">→</button>
+        <button class="np-btn" data-cam-act="zoomOut" type="button" title="縮小">－</button>
+      </div>
+      <div class="nav-pad-row">
+        <button class="np-btn wide" data-cam-act="panU" type="button" title="向上平移">↑ 上移</button>
+        <button class="np-btn wide" data-cam-act="panD" type="button" title="向下平移">↓ 下移</button>
+        <button class="np-btn wide" data-cam-act="reset" type="button" title="重置視角">⌖ 重置</button>
+      </div>
     </div>
-    <div class="nav-pad-row">
-      <button class="np-btn" data-cam-act="panL" type="button" title="向左平移">←</button>
-      <button class="np-btn" data-cam-act="rotD" type="button" title="向下旋轉視角">▼</button>
-      <button class="np-btn" data-cam-act="panR" type="button" title="向右平移">→</button>
-      <button class="np-btn" data-cam-act="zoomOut" type="button" title="縮小">－</button>
-    </div>
-    <div class="nav-pad-row">
-      <button class="np-btn wide" data-cam-act="panU" type="button" title="向上平移">↑ 上移</button>
-      <button class="np-btn wide" data-cam-act="panD" type="button" title="向下平移">↓ 下移</button>
-      <button class="np-btn wide" data-cam-act="reset" type="button" title="重置視角">⌖ 重置</button>
+
+    <div class="structure-card">
+      <div class="nav-pad-title">實機與結構</div>
+      <button id="btn-lab" class="lab-trigger-card" type="button" aria-haspopup="dialog" aria-controls="lab-modal">
+        Int-Ball2 構造
+      </button>
+      <div class="structure-meta">8 顆涵道風扇・實機照片・導航充電</div>
     </div>
   </div>
 
@@ -369,6 +376,6 @@
     <p>正在載入 Kibo 實驗艙與官方 AR 標記貼圖...</p>
   </div>
 
-  <script type="module" src="./app.js?v=20261230f"></script>
+  <script type="module" src="./app.js?v=20261230g"></script>
 </body>
 </html>
