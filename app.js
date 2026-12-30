@@ -997,6 +997,7 @@ function wireEvents() {
     const syncFsIcon = () => {
       const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
       btnFs.textContent = isFs ? '⤢' : '⛶';
+      btnFs.classList.toggle('is-fs', isFs);
     };
     btnFs.addEventListener('click', () => {
       const el = document.documentElement;

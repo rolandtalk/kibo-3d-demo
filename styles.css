@@ -1519,6 +1519,28 @@ body.panel-is-collapsed .fab-group {
   transform: scale(0.95);
 }
 
+/* Gold pulse reminder on fullscreen button when not in fullscreen */
+#btn-fullscreen:not(.is-fs) {
+  border-color: #fbbf24;
+  color: #fde68a;
+  animation: fs-gold-blink 1.5s ease-in-out infinite;
+}
+
+@keyframes fs-gold-blink {
+  0%, 100% {
+    background: rgba(9, 25, 48, 0.85);
+    border-color: rgba(251, 191, 36, 0.55);
+    color: #fde68a;
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.0), 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  50% {
+    background: rgba(245, 158, 11, 0.35);
+    border-color: #fde047;
+    color: #fffbeb;
+    box-shadow: 0 0 14px 4px rgba(251, 191, 36, 0.65), 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
 @media (max-width: 900px), (max-height: 540px) {
   .fab-group {
     right: 12px;
