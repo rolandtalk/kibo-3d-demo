@@ -771,10 +771,10 @@ function getOverviewPreset() {
   if (!isCompact) return CAMERA_PRESETS.overview;
   const aspect = window.innerWidth / Math.max(1, window.innerHeight);
   if (aspect < 1) {
-    return { pos: new THREE.Vector3(0.0, 3.2, -24.0), target: new THREE.Vector3(0.0, 0.0, 0.0) };
+    return { pos: new THREE.Vector3(0.0, 2.2, -17.5), target: new THREE.Vector3(0.0, 0.0, 0.0) };
   }
-  // Matches the user's preferred landscape phone framing ratio with maximum vertical space
-  return { pos: new THREE.Vector3(0.2, 1.35, -10.8), target: new THREE.Vector3(0.0, 0.08, 0.0) };
+  // Bold landscape phone ratio: cabin fills center nicely between left controls & right edge
+  return { pos: new THREE.Vector3(1.1, 1.15, -6.4), target: new THREE.Vector3(-0.35, 0.12, 0.0) };
 }
 
 function setCameraPreset(mode) {
@@ -1008,10 +1008,22 @@ function wireEvents() {
     setTimeout(() => { btn.textContent = t('copy'); }, 1600);
   });
 
+  let lastIsPortrait = window.innerHeight > window.innerWidth;
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const isPortrait = window.innerHeight > window.innerWidth;
+    if (isPortrait !== lastIsPortrait) {
+      lastIsPortrait = isPortrait;
+      if (state.cameraMode === 'overview') {
+        const p = getOverviewPreset();
+        camera.position.copy(p.pos);
+        controls.target.copy(p.target);
+        controls.update();
+      }
+    }
   });
 }
 
