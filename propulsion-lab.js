@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { t } from './i18n.js?v=20261230k';
 
 // 8 ducted propeller fans symmetrically placed in corners of the spherical Int-Ball2 chassis.
 // Coordinates are in Three.js Y-up local frame:
@@ -143,6 +144,7 @@ export function initPropulsionLab() {
     `;
     fanBarsHost.appendChild(row);
     return {
+      nameEl: row.querySelector('.fan-bar-name'),
       fill: row.querySelector('.fan-bar-fill'),
       pct: row.querySelector('.fan-bar-pct'),
     };
@@ -387,8 +389,9 @@ export function initPropulsionLab() {
     document.querySelectorAll('.dof-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.dof === key);
     });
-    labelEl.textContent = m.label;
-    descEl.textContent = m.desc;
+    const [mLabel, mDesc] = t('maneuvers')?.[key] || [m.label, m.desc];
+    labelEl.textContent = mLabel;
+    descEl.textContent = mDesc;
 
     if (moveArrow) {
       if (m.arrow) {
@@ -483,21 +486,34 @@ export function initPropulsionLab() {
   document.getElementById('btn-xray-toggle').addEventListener('click', (e) => {
     xrayMode = !xrayMode;
     e.currentTarget.classList.toggle('active', xrayMode);
-    e.currentTarget.textContent = xrayMode ? '外殼透視：開' : '外殼透視：關';
+    e.currentTarget.textContent = xrayMode ? t('shellOpen') : t('shellClosed');
   });
 
   document.getElementById('btn-grav-0').addEventListener('click', () => {
     earthGravity = false;
     document.getElementById('btn-grav-0').classList.add('active');
     document.getElementById('btn-grav-1').classList.remove('active');
-    gravityEl.textContent = '0g 微重力（Kibo 太空站）：只需微小推力即可加減速，省電又安靜！';
+    gravityEl.textContent = t('grav0Note');
   });
 
   document.getElementById('btn-grav-1').addEventListener('click', () => {
     earthGravity = true;
     document.getElementById('btn-grav-1').classList.add('active');
     document.getElementById('btn-grav-0').classList.remove('active');
-    gravityEl.textContent = '1g 地球重力：下方 4 顆風扇必須全時耗電抵抗體重，電池很快就會沒電！';
+    gravityEl.textContent = t('grav1Note');
+  });
+
+  window.addEventListener('kibo-lang-change', () => {
+    const names = t('fanNames');
+    barEls.forEach((b, i) => {
+      if (names[i]) b.nameEl.textContent = names[i];
+    });
+    const xBtn = document.getElementById('btn-xray-toggle');
+    xBtn.textContent = xrayMode ? t('shellOpen') : t('shellClosed');
+    gravityEl.textContent = earthGravity ? t('grav1Note') : t('grav0Note');
+    const [mLabel, mDesc] = t('maneuvers')?.[activeKey] || [];
+    if (mLabel) labelEl.textContent = mLabel;
+    if (mDesc) descEl.textContent = mDesc;
   });
 
   // Lab tab switching

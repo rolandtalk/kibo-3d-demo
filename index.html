@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kibo-RPC 3D 飛行模擬展示｜永慶高中 大數據分析課程</title>
-  <link rel="stylesheet" href="./styles.css?v=20261230j" />
+  <link rel="stylesheet" href="./styles.css?v=20261230k" />
   <script type="importmap">
     {
       "imports": {
@@ -22,36 +22,41 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-top">
-        <span class="badge">永慶高中｜大數據分析課程</span>
+        <span class="badge" data-i18n="badgeCourse">永慶高中｜大數據分析課程</span>
         <div class="brand-actions">
-          <a href="./assets/docs/yongqing-kibo-poster.pdf?v=20261230h" target="_blank" rel="noopener noreferrer" class="pdf-trigger">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button class="lang-btn active" data-lang="zh" type="button">繁中</button>
+            <button class="lang-btn" data-lang="en" type="button">EN</button>
+            <button class="lang-btn" data-lang="ko" type="button">한국어</button>
+          </div>
+          <a href="./assets/docs/yongqing-kibo-poster.pdf?v=20261230h" target="_blank" rel="noopener noreferrer" class="pdf-trigger" data-i18n="pdfBtn">
             📄 海報 PDF
           </a>
-          <button id="btn-remark" class="remark-trigger" type="button" aria-haspopup="dialog" aria-controls="remark-modal">
+          <button id="btn-remark" class="remark-trigger" type="button" aria-haspopup="dialog" aria-controls="remark-modal" data-i18n="remarkBtn">
             ⓘ 備註與部署資訊
           </button>
         </div>
       </div>
-      <h1>太空站機器人 Int-Ball2 3D 飛行模擬</h1>
-      <p class="subtitle">KIBO-RPC 7th 真實座標與 AR 標記幾何還原（<code>area_config.json</code>）</p>
+      <h1 data-i18n="mainTitle">太空站機器人 Int-Ball2 3D 飛行模擬</h1>
+      <p class="subtitle"><span data-i18n="subtitlePrefix">KIBO-RPC 7th 真實座標與 AR 標記幾何還原（</span><code>area_config.json</code>）</p>
     </div>
 
     <div class="run-switcher" role="tablist" aria-label="模擬場次切換">
       <button class="run-btn active" data-run="run253">
-        <span class="run-name">第 253 場</span>
-        <span class="run-meta">10/10 檢查點・139 秒</span>
+        <span class="run-name" data-i18n="run253Name">第 253 場</span>
+        <span class="run-meta" data-i18n="run253Meta">10/10 檢查點・139 秒</span>
       </button>
       <button class="run-btn" data-run="run61">
-        <span class="run-name">第 61 場</span>
-        <span class="run-meta">4/10 檢查點・127 秒</span>
+        <span class="run-name" data-i18n="run61Name">第 61 場</span>
+        <span class="run-meta" data-i18n="run61Meta">4/10 檢查點・127 秒</span>
       </button>
       <button class="run-btn" data-run="run301">
-        <span class="run-name">第 301 場</span>
-        <span class="run-meta">新情境・KNN 誤差 &lt;5s</span>
+        <span class="run-name" data-i18n="run301Name">第 301 場</span>
+        <span class="run-meta" data-i18n="run301Meta">新情境・KNN 誤差 &lt;5s</span>
       </button>
       <button class="run-btn" data-run="run308">
-        <span class="run-name">第 308 場</span>
-        <span class="run-meta">新情境・KNN 誤差 &lt;5s</span>
+        <span class="run-name" data-i18n="run308Name">第 308 場</span>
+        <span class="run-meta" data-i18n="run308Meta">新情境・KNN 誤差 &lt;5s</span>
       </button>
     </div>
   </header>
@@ -59,32 +64,32 @@
   <!-- Floating Camera Pad + Int-Ball2 構造 Card (bottom-left above playback bar) -->
   <div class="bottom-left-dock">
     <div id="nav-pad" class="nav-pad" aria-label="視角與移動控制">
-      <div class="nav-pad-title">視角控制 <small>(滑鼠拖曳/滾輪亦可)</small></div>
+      <div class="nav-pad-title"><span data-i18n="navPadTitle">視角控制</span> <small data-i18n="navPadHint">(滑鼠拖曳/滾輪亦可)</small></div>
       <div class="nav-pad-row">
-        <button class="np-btn" data-cam-act="rotL" type="button" title="向左旋轉視角">↺</button>
-        <button class="np-btn" data-cam-act="rotU" type="button" title="向上旋轉視角">▲</button>
-        <button class="np-btn" data-cam-act="rotR" type="button" title="向右旋轉視角">↻</button>
-        <button class="np-btn" data-cam-act="zoomIn" type="button" title="放大">＋</button>
+        <button class="np-btn" data-cam-act="rotL" type="button" title="Rotate Left">↺</button>
+        <button class="np-btn" data-cam-act="rotU" type="button" title="Rotate Up">▲</button>
+        <button class="np-btn" data-cam-act="rotR" type="button" title="Rotate Right">↻</button>
+        <button class="np-btn" data-cam-act="zoomIn" type="button" title="Zoom In">＋</button>
       </div>
       <div class="nav-pad-row">
-        <button class="np-btn" data-cam-act="panL" type="button" title="向左平移">←</button>
-        <button class="np-btn" data-cam-act="rotD" type="button" title="向下旋轉視角">▼</button>
-        <button class="np-btn" data-cam-act="panR" type="button" title="向右平移">→</button>
-        <button class="np-btn" data-cam-act="zoomOut" type="button" title="縮小">－</button>
+        <button class="np-btn" data-cam-act="panL" type="button" title="Pan Left">←</button>
+        <button class="np-btn" data-cam-act="rotD" type="button" title="Rotate Down">▼</button>
+        <button class="np-btn" data-cam-act="panR" type="button" title="Pan Right">→</button>
+        <button class="np-btn" data-cam-act="zoomOut" type="button" title="Zoom Out">－</button>
       </div>
       <div class="nav-pad-row">
-        <button class="np-btn wide" data-cam-act="panU" type="button" title="向上平移">↑ 上移</button>
-        <button class="np-btn wide" data-cam-act="panD" type="button" title="向下平移">↓ 下移</button>
-        <button class="np-btn wide" data-cam-act="reset" type="button" title="重置視角">⌖ 重置</button>
+        <button class="np-btn wide" data-cam-act="panU" type="button" data-i18n="panUp">↑ 上移</button>
+        <button class="np-btn wide" data-cam-act="panD" type="button" data-i18n="panDown">↓ 下移</button>
+        <button class="np-btn wide" data-cam-act="reset" type="button" data-i18n="resetView">⌖ 重置</button>
       </div>
     </div>
 
     <div class="structure-card">
-      <div class="nav-pad-title">實機與結構</div>
-      <button id="btn-lab" class="lab-trigger-card" type="button" aria-haspopup="dialog" aria-controls="lab-modal">
+      <div class="nav-pad-title" data-i18n="structCardTitle">實機與結構</div>
+      <button id="btn-lab" class="lab-trigger-card" type="button" aria-haspopup="dialog" aria-controls="lab-modal" data-i18n="structBtn">
         Int-Ball2 構造
       </button>
-      <div class="structure-meta">8 顆涵道風扇・實機照片・導航充電</div>
+      <div class="structure-meta" data-i18n="structMeta">8 顆涵道風扇・實機照片・影片</div>
     </div>
   </div>
 
@@ -94,36 +99,36 @@
   </button>
   <aside id="telemetry-panel" class="panel telemetry">
     <div class="panel-title">
-      <span>即時飛行遙測</span>
+      <span data-i18n="telemetryTitle">即時飛行遙測</span>
       <span id="status-pill" class="status-pill">飛行中</span>
     </div>
 
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">經過時間</div>
-        <div class="kpi-value"><span id="hud-time">0.0</span><small> 秒</small></div>
+        <div class="kpi-label" data-i18n="kpiTime">經過時間</div>
+        <div class="kpi-value"><span id="hud-time">0.0</span><small data-i18n="secUnit"> 秒</small></div>
       </div>
       <div class="kpi-card highlight">
-        <div class="kpi-label">通過檢查點</div>
+        <div class="kpi-label" data-i18n="kpiCp">通過檢查點</div>
         <div class="kpi-value"><span id="hud-cp">0</span><small> / 10</small></div>
       </div>
     </div>
 
     <div class="info-list">
       <div class="info-row">
-        <span>目前目標</span>
+        <span data-i18n="infoTarget">目前目標</span>
         <strong id="hud-target">準備起飛</strong>
       </div>
       <div class="info-row">
-        <span>距目標標記</span>
+        <span data-i18n="infoDist">距目標標記</span>
         <strong id="hud-dist">—</strong>
       </div>
       <div class="info-row">
-        <span>座標 (ROS m)</span>
+        <span data-i18n="infoPos">座標 (ROS m)</span>
         <strong id="hud-pos" class="mono">0.50, 0.00, 0.85</strong>
       </div>
       <div class="info-row">
-        <span>總時間 / 目標</span>
+        <span data-i18n="infoTotal">總時間 / 目標</span>
         <strong id="hud-total">139 秒 / 10 點</strong>
       </div>
     </div>
@@ -132,42 +137,42 @@
 
     <div class="panel-divider"></div>
 
-    <div class="panel-subtitle">檢查點進度</div>
+    <div class="panel-subtitle" data-i18n="cpProgress">檢查點進度</div>
     <div id="checkpoint-list" class="cp-chips"></div>
 
     <div class="panel-divider"></div>
 
-    <div class="panel-subtitle">視角切換</div>
+    <div class="panel-subtitle" data-i18n="camSwitch">視角切換</div>
     <div class="cam-grid">
-      <button class="cam-btn active" data-cam="overview">全景 cutaway</button>
-      <button class="cam-btn" data-cam="side">側面剖視</button>
-      <button class="cam-btn" data-cam="chase">跟拍 Int-Ball2</button>
-      <button class="cam-btn" data-cam="airlock">氣閘艙視角</button>
+      <button class="cam-btn active" data-cam="overview" data-i18n="camOverview">全景 cutaway</button>
+      <button class="cam-btn" data-cam="side" data-i18n="camSide">側面剖視</button>
+      <button class="cam-btn" data-cam="chase" data-i18n="camChase">跟拍 Int-Ball2</button>
+      <button class="cam-btn" data-cam="airlock" data-i18n="camAirlock">氣閘艙視角</button>
     </div>
 
     <div class="panel-divider"></div>
 
-    <div class="panel-subtitle">圖層顯示</div>
+    <div class="panel-subtitle" data-i18n="layersTitle">圖層顯示</div>
     <div class="toggle-grid">
-      <label class="toggle"><input type="checkbox" id="tog-safe" checked /> <span>SafeArea 安全區</span></label>
-      <label class="toggle"><input type="checkbox" id="tog-bands" checked /> <span>評分圈 (0.1–0.3m)</span></label>
-      <label class="toggle"><input type="checkbox" id="tog-labels" checked /> <span>標記名稱</span></label>
-      <label class="toggle"><input type="checkbox" id="tog-trail" checked /> <span>飛行軌跡</span></label>
+      <label class="toggle"><input type="checkbox" id="tog-safe" checked /> <span data-i18n="togSafe">SafeArea 安全區</span></label>
+      <label class="toggle"><input type="checkbox" id="tog-bands" checked /> <span data-i18n="togBands">評分圈 (0.1–0.3m)</span></label>
+      <label class="toggle"><input type="checkbox" id="tog-labels" checked /> <span data-i18n="togLabels">標記名稱</span></label>
+      <label class="toggle"><input type="checkbox" id="tog-trail" checked /> <span data-i18n="togTrail">飛行軌跡</span></label>
     </div>
   </aside>
 
   <!-- Bottom Playback Bar -->
   <footer class="playback-bar">
     <div class="pb-buttons">
-      <button id="btn-play" class="pb-btn primary" title="播放 / 暫停">⏸ 暫停</button>
-      <button id="btn-restart" class="pb-btn" title="重新開始">↺ 重播</button>
+      <button id="btn-play" class="pb-btn primary" title="Play / Pause">⏸ 暫停</button>
+      <button id="btn-restart" class="pb-btn" title="Restart" data-i18n="restart">↺ 重播</button>
     </div>
 
     <div class="scrubber-wrap">
       <input id="timeline" type="range" min="0" max="1000" value="0" />
       <div class="scrubber-meta">
         <span id="pb-current">0.0s</span>
-        <span>路徑為依海報成績示意重建・AR 標記與 SafeArea 為官方真實座標</span>
+        <span data-i18n="scrubberHint">路徑為依海報成績示意重建・AR 標記與 SafeArea 為官方真實座標</span>
         <span id="pb-duration">139.0s</span>
       </div>
     </div>
@@ -187,16 +192,16 @@
       <div class="remark-header">
         <div>
           <span class="badge">INT-BALL2</span>
-          <h2 id="lab-title">Int-Ball2 在太空站怎麼飛？— 8 顆涵道風扇與實機照片</h2>
+          <h2 id="lab-title" data-i18n="labTitle">Int-Ball2 在太空站怎麼飛？— 8 顆涵道風扇與實機照片</h2>
         </div>
         <button id="btn-lab-close" class="remark-close" type="button" aria-label="關閉視窗">✕</button>
       </div>
 
       <div class="lab-tabs" role="tablist">
-        <button class="lab-tab active" data-tab="xray" type="button">⚡ 8 風扇 6-DOF 互動</button>
-        <button class="lab-tab" data-tab="photos" type="button">📷 實機照片 (JAXA/NASA)</button>
-        <button class="lab-tab" data-tab="videos" type="button">🎬 實機影片 (YouTube)</button>
-        <button class="lab-tab" data-tab="nav" type="button">🧭 導航與充電原理</button>
+        <button class="lab-tab active" data-tab="xray" type="button" data-i18n="tabFans">⚡ 8 風扇 6-DOF 互動</button>
+        <button class="lab-tab" data-tab="photos" type="button" data-i18n="tabPhotos">📷 實機照片 (JAXA/NASA)</button>
+        <button class="lab-tab" data-tab="videos" type="button" data-i18n="tabVideos">🎬 實機影片 (YouTube)</button>
+        <button class="lab-tab" data-tab="nav" type="button" data-i18n="tabNav">🧭 導航與充電原理</button>
       </div>
 
       <!-- Tab 1: Interactive 3D X-Ray -->
@@ -205,15 +210,15 @@
           <div class="lab-viewport-wrap">
             <div id="lab-3d-host" class="lab-3d-host"></div>
             <div class="lab-vp-toolbar">
-              <span class="vp-hint">拖曳可 360° 旋轉觀察內部 8 顆風扇</span>
+              <span class="vp-hint" data-i18n="vpHint">拖曳可 360° 旋轉觀察內部 8 顆風扇</span>
               <button id="btn-xray-toggle" class="mini-pill active" type="button">外殼透視：開</button>
             </div>
             <div class="lab-gravity-bar">
               <div class="grav-btns">
-                <button id="btn-grav-0" class="mini-pill active" type="button">微重力 0g (Kibo)</button>
-                <button id="btn-grav-1" class="mini-pill" type="button">地球重力 1g</button>
+                <button id="btn-grav-0" class="mini-pill active" type="button" data-i18n="grav0">微重力 0g (Kibo)</button>
+                <button id="btn-grav-1" class="mini-pill" type="button" data-i18n="grav1">地球重力 1g</button>
               </div>
-              <div class="power-badge">平均推力負載 <strong id="lab-power-pct">6%</strong></div>
+              <div class="power-badge"><span data-i18n="avgPower">平均推力負載</span> <strong id="lab-power-pct">6%</strong></div>
             </div>
             <p id="lab-gravity-note" class="lab-gravity-note">0g 微重力（Kibo 太空站）：只需微小推力即可加減速，省電又安靜！</p>
           </div>
@@ -224,22 +229,22 @@
               <p id="lab-maneuver-desc" class="lab-m-desc">在 Kibo 太空站微重力（0g）環境下，不需要抵抗地心引力！風扇只需靜音待機即可原地漂浮。</p>
             </div>
 
-            <div class="panel-subtitle">點選動作（牛頓第三定律：噴氣反向推進）</div>
+            <div class="panel-subtitle" data-i18n="dofTitle">點選動作（牛頓第三定律：噴氣反向推進）</div>
             <div class="dof-grid">
-              <button class="dof-btn active" data-dof="hover" type="button">待機懸停</button>
-              <button class="dof-btn" data-dof="fwd" type="button">前進 +Z</button>
-              <button class="dof-btn" data-dof="back" type="button">後退 -Z</button>
-              <button class="dof-btn" data-dof="up" type="button">上升 +Y</button>
-              <button class="dof-btn" data-dof="down" type="button">下降 -Y</button>
-              <button class="dof-btn" data-dof="left" type="button">左移 -X</button>
-              <button class="dof-btn" data-dof="right" type="button">右移 +X</button>
-              <button class="dof-btn" data-dof="yawL" type="button">偏航 ↺</button>
-              <button class="dof-btn" data-dof="yawR" type="button">偏航 ↻</button>
-              <button class="dof-btn" data-dof="pitch" type="button">俯仰 ↑</button>
-              <button class="dof-btn" data-dof="roll" type="button">滾轉 ↷</button>
+              <button class="dof-btn active" data-dof="hover" type="button" data-i18n="dofHover">待機懸停</button>
+              <button class="dof-btn" data-dof="fwd" type="button" data-i18n="dofFwd">前進 +Z</button>
+              <button class="dof-btn" data-dof="back" type="button" data-i18n="dofBack">後退 -Z</button>
+              <button class="dof-btn" data-dof="up" type="button" data-i18n="dofUp">上升 +Y</button>
+              <button class="dof-btn" data-dof="down" type="button" data-i18n="dofDown">下降 -Y</button>
+              <button class="dof-btn" data-dof="left" type="button" data-i18n="dofLeft">左移 -X</button>
+              <button class="dof-btn" data-dof="right" type="button" data-i18n="dofRight">右移 +X</button>
+              <button class="dof-btn" data-dof="yawL" type="button" data-i18n="dofYawL">偏航 ↺</button>
+              <button class="dof-btn" data-dof="yawR" type="button" data-i18n="dofYawR">偏航 ↻</button>
+              <button class="dof-btn" data-dof="pitch" type="button" data-i18n="dofPitch">俯仰 ↑</button>
+              <button class="dof-btn" data-dof="roll" type="button" data-i18n="dofRoll">滾轉 ↷</button>
             </div>
 
-            <div class="panel-subtitle">8 顆涵道風扇即時轉速 (RPM %)</div>
+            <div class="panel-subtitle" data-i18n="fanBarsTitle">8 顆涵道風扇即時轉速 (RPM %)</div>
             <div id="fan-bars" class="fan-bars"></div>
           </div>
         </div>
@@ -251,22 +256,22 @@
           <figure class="photo-card featured">
             <img src="./assets/photos/intball2_simulator.jpg" alt="Int-Ball2 floating beside the Kibo module window" />
             <figcaption>
-              <strong>「希望號」窗邊實拍：清楚看見風扇進氣格柵</strong>
-              <span>右下圓形網格就是內藏涵道風扇的排/進氣口，為了保護太空人安全全部內縮在球殼內。Credit: JAXA/NASA</span>
+              <strong data-i18n="photo1Title">「希望號」窗邊實拍：清楚看見風扇進氣格柵</strong>
+              <span data-i18n="photo1Desc">右下圓形網格就是內藏涵道風扇的排/進氣口，為了保護太空人安全全部內縮在球殼內。Credit: JAXA/NASA</span>
             </figcaption>
           </figure>
           <figure class="photo-card">
             <img src="./assets/photos/intball2_dock.jpg" alt="Int-Ball2 hovering inside Kibo module" />
             <figcaption>
-              <strong>Kibo 實驗艙內自主懸停飛行</strong>
-              <span>不用噴氣推進劑！只要運用艙內加壓空氣即可自由移動，藍色扶手就是我們 3D 模型還原的構造。© JAXA/NASA</span>
+              <strong data-i18n="photo2Title">Kibo 實驗艙內自主懸停飛行</strong>
+              <span data-i18n="photo2Desc">不用噴氣推進劑！只要運用艙內加壓空氣即可自由移動，藍色扶手就是我們 3D 模型還原的構造。© JAXA/NASA</span>
             </figcaption>
           </figure>
           <figure class="photo-card">
             <img src="./assets/photos/intball2_kibo.jpg" alt="Int-Ball2 twin blue LED rings close up" />
             <figcaption>
-              <strong>招牌雙眼 LED 與光學相機</strong>
-              <span>發光藍環不只是可愛，還能讓太空人一眼辨識機器人正朝哪個方向拍攝與掃描。© JAXA/NASA</span>
+              <strong data-i18n="photo3Title">招牌雙眼 LED 與光學相機</strong>
+              <span data-i18n="photo3Desc">發光藍環不只是可愛，還能讓太空人一眼辨識機器人正朝哪個方向拍攝與掃描。© JAXA/NASA</span>
             </figcaption>
           </figure>
         </div>
@@ -287,8 +292,8 @@
             </div>
             <div class="video-meta">
               <strong>Evolving Free Flight in Zero Gravity! Int-Ball2 Pioneers Next-Generation Robotic Technology</strong>
-              <span>JAXA | 宇宙航空研究開発機構 — 官方實機介紹：Kibo 艙內無重力飛行與自動停靠充電</span>
-              <a href="https://www.youtube.com/watch?v=QR6R9g1MANU" target="_blank" rel="noopener noreferrer" class="remark-link">
+              <span data-i18n="vid1Desc">JAXA | 宇宙航空研究開発機構 — 官方實機介紹：Kibo 艙內無重力飛行與自動停靠充電</span>
+              <a href="https://www.youtube.com/watch?v=QR6R9g1MANU" target="_blank" rel="noopener noreferrer" class="remark-link" data-i18n="openYT">
                 在 YouTube 開啟 ↗
               </a>
             </div>
@@ -306,8 +311,8 @@
             </div>
             <div class="video-meta">
               <strong>Real vs. Virtual: Int-Ball2 Motion Compared Using ISS Data</strong>
-              <span>SpaceData Inc. — ISS 真實飛行數據與虛擬數位分身並排比較</span>
-              <a href="https://www.youtube.com/watch?v=cyZjcF5ePcI" target="_blank" rel="noopener noreferrer" class="remark-link">
+              <span data-i18n="vid2Desc">SpaceData Inc. — ISS 真實飛行數據與虛擬數位分身並排比較</span>
+              <a href="https://www.youtube.com/watch?v=cyZjcF5ePcI" target="_blank" rel="noopener noreferrer" class="remark-link" data-i18n="openYT">
                 在 YouTube 開啟 ↗
               </a>
             </div>
@@ -325,8 +330,8 @@
             </div>
             <div class="video-meta">
               <strong>7th Kibo-RPC Tutorial Video 03 Compressing Source Code and Simulator</strong>
-              <span>JAXA | 宇宙航空研究開発機構 — 第 7 屆 Kibo-RPC 模擬器官方教學</span>
-              <a href="https://www.youtube.com/watch?v=LfSdsDRWvlQ" target="_blank" rel="noopener noreferrer" class="remark-link">
+              <span data-i18n="vid3Desc">JAXA | 宇宙航空研究開発機構 — 第 7 屆 Kibo-RPC 模擬器官方教學</span>
+              <a href="https://www.youtube.com/watch?v=LfSdsDRWvlQ" target="_blank" rel="noopener noreferrer" class="remark-link" data-i18n="openYT">
                 在 YouTube 開啟 ↗
               </a>
             </div>
@@ -339,23 +344,23 @@
         <div class="nav-cards">
           <div class="nav-card">
             <div class="nav-icon">🌀</div>
-            <h3>不是火箭，而是空氣涵道風扇</h3>
-            <p>深空衛星沒有空氣，所以用反應輪或瓦斯噴嘴。但<strong>Kibo 實驗艙內有空氣</strong>，因此 Int-Ball2 像一顆超安靜的球形無人機，不會耗盡推進氣體！</p>
+            <h3 data-i18n="nav1Title">不是火箭，而是空氣涵道風扇</h3>
+            <p data-i18n="nav1Desc">深空衛星沒有空氣，所以用反應輪或瓦斯噴嘴。但 Kibo 實驗艙內有空氣，因此 Int-Ball2 像一顆超安靜的球形無人機，不會耗盡推進氣體！</p>
           </div>
           <div class="nav-card">
             <div class="nav-icon">🎯</div>
-            <h3>沒有 GPS 怎麼知道自己在哪？</h3>
-            <p>整合 <strong>IMU（陀螺儀＋加速度計）</strong>、立體視覺相機與 <strong>Visual SLAM</strong>，並辨識貼在艙壁與天花板上的 <strong>12 張 AR 標記</strong>，即時校正 3D 位置與姿態。</p>
+            <h3 data-i18n="nav2Title">沒有 GPS 怎麼知道自己在哪？</h3>
+            <p data-i18n="nav2Desc">整合 IMU（陀螺儀＋加速度計）、立體視覺相機與 Visual SLAM，並辨識貼在艙壁與天花板上的 12 張 AR 標記，即時校正 3D 位置與姿態。</p>
           </div>
           <div class="nav-card">
             <div class="nav-icon">🔋</div>
-            <h3>沒電了自己飛回充電站</h3>
-            <p>內建可充電鋰電池。當任務結束或電量偏低時，Int-Ball2 會自主飛回 Kibo 的 <strong>Docking Station（停靠站，3D 場景右側青色圓盤）</strong>對接充電。</p>
+            <h3 data-i18n="nav3Title">沒電了自己飛回充電站</h3>
+            <p data-i18n="nav3Desc">內建可充電鋰電池。當任務結束或電量偏低時，Int-Ball2 會自主飛回 Kibo 的 Docking Station（停靠站，3D 場景右側青色圓盤）對接充電。</p>
           </div>
           <div class="nav-card">
             <div class="nav-icon">📊</div>
-            <h3>跟永慶高中大數據專題的關係</h3>
-            <p>每次微調風扇推力與轉向，都會影響飛行時間與通過檢查點的準確度 — 這就是為什麼<strong>第 253 場</strong>雖多花 12 秒，卻能穩穩通過全部 10 個檢查點拿高分！</p>
+            <h3 data-i18n="nav4Title">跟永慶高中大數據專題的關係</h3>
+            <p data-i18n="nav4Desc">每次微調風扇推力與轉向，都會影響飛行時間與通過檢查點的準確度 — 這就是為什麼第 253 場雖多花 12 秒，卻能穩穩通過全部 10 個檢查點拿高分！</p>
           </div>
         </div>
       </div>
@@ -369,66 +374,65 @@
       <div class="remark-header">
         <div>
           <span class="badge">PROJECT REMARKS</span>
-          <h2 id="remark-title">備註與部署資訊</h2>
+          <h2 id="remark-title" data-i18n="remarkTitle">備註與部署資訊</h2>
         </div>
         <button id="btn-remark-close" class="remark-close" type="button" aria-label="關閉備註面板">✕</button>
       </div>
 
       <div class="remark-list">
         <div class="remark-item">
-          <span class="remark-key">靈感來源 (Inspiration)</span>
+          <span class="remark-key" data-i18n="rkInsp">靈感來源 (Inspiration)</span>
           <span class="remark-val"><strong>Inspired by 永慶高中 高二義 第四組</strong></span>
         </div>
 
         <div class="remark-item">
-          <span class="remark-key">原創專題海報 (Poster PDF)</span>
+          <span class="remark-key" data-i18n="rkPoster">原創專題海報 (Poster PDF)</span>
           <a href="./assets/docs/yongqing-kibo-poster.pdf?v=20261230h" target="_blank" rel="noopener noreferrer" class="remark-poster-card">
             <img src="./assets/docs/yongqing-kibo-poster.jpg?v=20261230h" alt="永慶高中 高二義 第四組 太空站機器人飛行模擬海報" />
             <div class="remark-poster-meta">
-              <strong>永慶高中 高二義 第四組 — 大數據分析成果海報</strong>
-              <span>點擊開啟 / 下載完整 PDF ↗</span>
+              <strong data-i18n="rkPosterTitle">永慶高中 高二義 第四組 — 大數據分析成果海報</strong>
+              <span data-i18n="rkPosterOpen">點擊開啟 / 下載完整 PDF ↗</span>
             </div>
           </a>
         </div>
 
         <div class="remark-item">
-          <span class="remark-key">官方 KIBO-RPC 網站 (Original KIBO Site)</span>
+          <span class="remark-key" data-i18n="rkKibo">官方 KIBO-RPC 網站 (Original KIBO Site)</span>
           <a href="https://jaxa.krpc.jp/download" target="_blank" rel="noopener noreferrer" class="remark-link">
             https://jaxa.krpc.jp/download ↗
           </a>
         </div>
 
         <div class="remark-item">
-          <span class="remark-key">線上網址 (Live URL)</span>
+          <span class="remark-key" data-i18n="rkLive">線上網址 (Live URL)</span>
           <a href="https://kibo.usdollar.win" target="_blank" rel="noopener noreferrer" class="remark-link">
             https://kibo.usdollar.win ↗
           </a>
         </div>
 
         <div class="remark-item">
-          <span class="remark-key">託管主機 (Host)</span>
+          <span class="remark-key" data-i18n="rkHost">託管主機 (Host)</span>
           <span class="remark-val mono">ropitwo (Cloudflare Tunnel · 127.0.0.1:18796)</span>
         </div>
 
         <div class="remark-item">
-          <span class="remark-key">GitHub 專案 (Repository)</span>
+          <span class="remark-key" data-i18n="rkRepo">GitHub 專案 (Repository)</span>
           <a href="https://github.com/rolandtalk/kibo-3d-demo" target="_blank" rel="noopener noreferrer" class="remark-link">
             github.com/rolandtalk/kibo-3d-demo ↗
           </a>
         </div>
 
         <div class="remark-item">
-          <span class="remark-key">對話 ID (Chat ID)</span>
+          <span class="remark-key" data-i18n="rkChat">對話 ID (Chat ID)</span>
           <div class="remark-copy-row">
             <code id="chat-id-text" class="remark-code">dabcdc6f-4e97-4412-b0fd-d2e665a93d5b</code>
-            <button id="btn-copy-chat" class="copy-btn" type="button">複製</button>
+            <button id="btn-copy-chat" class="copy-btn" type="button" data-i18n="copy">複製</button>
           </div>
         </div>
       </div>
 
-      <div class="remark-note">
-        <strong>資料與幾何說明：</strong>
-        AR 標記（#1–#12）位置、四元數、官方貼圖與 <code>SafeArea</code> 邊界皆直接取自 Kibo-RPC 7th 模擬器（<code>krpc7th-simulator.tar.gz</code>）。飛行軌跡為依海報紀錄之時間與檢查點數所重建的示意路徑。
+      <div class="remark-note" data-i18n="remarkNote">
+        AR 標記（#1–#12）位置、四元數、官方貼圖與 SafeArea 邊界皆直接取自 Kibo-RPC 7th 模擬器（krpc7th-simulator.tar.gz）。飛行軌跡為依海報紀錄之時間與檢查點數所重建的示意路徑。
       </div>
     </div>
   </div>
@@ -439,6 +443,6 @@
     <p>正在載入 Kibo 實驗艙與官方 AR 標記貼圖...</p>
   </div>
 
-  <script type="module" src="./app.js?v=20261230j"></script>
+  <script type="module" src="./app.js?v=20261230k"></script>
 </body>
 </html>

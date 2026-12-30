@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { initPropulsionLab } from './propulsion-lab.js?v=20261230i';
+import { initPropulsionLab } from './propulsion-lab.js?v=20261230k';
+import { initI18n, t } from './i18n.js?v=20261230k';
 
 // Illustrative flight routes mapped onto the official Kibo-RPC 7th AR marker coordinates.
 // Durations and checkpoint counts match the Yongqing High School poster findings.
@@ -614,8 +615,8 @@ function buildRouteForRun(runKey) {
   document.querySelectorAll('.run-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.run === runKey);
   });
-  document.getElementById('run-note').textContent = run.note;
-  document.getElementById('hud-total').textContent = `${run.duration} 秒 / ${run.targetCount} 點`;
+  document.getElementById('run-note').textContent = t(`${runKey}Note`);
+  document.getElementById('hud-total').textContent = t('secTargetFmt')(run.duration, run.targetCount);
   document.getElementById('pb-duration').textContent = `${run.duration.toFixed(1)}s`;
 
   renderCheckpointChips();
@@ -677,19 +678,19 @@ function updateSimulationAt(t) {
   if (progress >= 0.999) {
     state.ledMat.color.setHex(0x22c55e);
     state.scanBeam.material.opacity = 0.05;
-    statusPill.textContent = '已完成';
+    statusPill.textContent = t('statusDone');
     statusPill.className = 'status-pill done';
   } else if (scanningStop) {
     state.ledMat.color.setHex(0xf59e0b);
     state.scanBeam.material.color.setHex(0xfde68a);
     state.scanBeam.material.opacity = 0.34;
-    statusPill.textContent = '掃描中';
+    statusPill.textContent = t('statusScanning');
     statusPill.className = 'status-pill scanning';
   } else {
     state.ledMat.color.setHex(run.color);
     state.scanBeam.material.color.setHex(0x5eead4);
     state.scanBeam.material.opacity = 0.16;
-    statusPill.textContent = '飛行中';
+    statusPill.textContent = t('statusFlying');
     statusPill.className = 'status-pill';
   }
 
@@ -714,7 +715,7 @@ function updateSimulationAt(t) {
     document.getElementById('hud-target').textContent = `#${nextStop.id} ${nextStop.cfg.comment}`;
     document.getElementById('hud-dist').textContent = `${dist.toFixed(2)} m`;
   } else {
-    document.getElementById('hud-target').textContent = passedSet.size === run.targetCount ? '全部完成！' : `結束（${passedSet.size}/${run.targetCount}）`;
+    document.getElementById('hud-target').textContent = passedSet.size === run.targetCount ? t('allDone') : `${t('endedPrefix')}${passedSet.size}/${run.targetCount})`;
     document.getElementById('hud-dist').textContent = '—';
   }
 
@@ -780,7 +781,7 @@ function wireEvents() {
     btn.addEventListener('click', () => {
       buildRouteForRun(btn.dataset.run);
       state.playing = true;
-      document.getElementById('btn-play').textContent = '⏸ 暫停';
+      document.getElementById('btn-play').textContent = t('pause');
     });
   });
 
@@ -789,13 +790,13 @@ function wireEvents() {
     if (state.playing && state.elapsed >= state.route.run.duration) {
       state.elapsed = 0;
     }
-    document.getElementById('btn-play').textContent = state.playing ? '⏸ 暫停' : '▶ 播放';
+    document.getElementById('btn-play').textContent = state.playing ? t('pause') : t('play');
   });
 
   document.getElementById('btn-restart').addEventListener('click', () => {
     state.elapsed = 0;
     state.playing = true;
-    document.getElementById('btn-play').textContent = '⏸ 暫停';
+    document.getElementById('btn-play').textContent = t('pause');
     updateSimulationAt(0);
   });
 
@@ -892,11 +893,11 @@ function wireEvents() {
     const btn = e.currentTarget;
     try {
       await navigator.clipboard.writeText(idText);
-      btn.textContent = '已複製 ✓';
+      btn.textContent = t('copied');
     } catch {
-      btn.textContent = '複製失敗';
+      btn.textContent = 'Error';
     }
-    setTimeout(() => { btn.textContent = '複製'; }, 1600);
+    setTimeout(() => { btn.textContent = t('copy'); }, 1600);
   });
 
   window.addEventListener('resize', () => {
@@ -958,7 +959,7 @@ function animate(now) {
     if (state.elapsed >= state.route.run.duration) {
       state.elapsed = state.route.run.duration;
       state.playing = false;
-      document.getElementById('btn-play').textContent = '▶ 播放';
+      document.getElementById('btn-play').textContent = t('play');
     }
     updateSimulationAt(state.elapsed);
   }
@@ -987,6 +988,18 @@ async function init() {
   buildRouteForRun('run253');
   wireEvents();
   initPropulsionLab();
+  initI18n();
+
+  window.addEventListener('kibo-lang-change', () => {
+    if (state.cabinLabels[0]) state.cabinLabels[0].el.textContent = t('bay0Label');
+    if (state.cabinLabels[1]) state.cabinLabels[1].el.textContent = t('airlockLabel');
+    document.getElementById('btn-play').textContent = state.playing ? t('pause') : t('play');
+    if (state.route) {
+      document.getElementById('run-note').textContent = t(`${state.currentRunKey}Note`);
+      document.getElementById('hud-total').textContent = t('secTargetFmt')(state.route.run.duration, state.route.run.targetCount);
+      updateSimulationAt(state.elapsed);
+    }
+  });
 
   document.getElementById('loading').classList.add('hidden');
   lastTime = performance.now();
