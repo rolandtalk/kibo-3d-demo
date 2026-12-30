@@ -617,7 +617,8 @@ function buildRouteForRun(runKey) {
   });
   document.getElementById('run-note').textContent = t(`${runKey}Note`);
   document.getElementById('hud-total').textContent = t('secTargetFmt')(run.duration, run.targetCount);
-  document.getElementById('pb-duration').textContent = `${run.duration.toFixed(1)}s`;
+  const pbDur = document.getElementById('pb-duration');
+  if (pbDur) pbDur.textContent = `${run.duration.toFixed(1)}s`;
 
   renderCheckpointChips();
   state.elapsed = 0;
@@ -704,10 +705,12 @@ function updateSimulationAt(timeSec) {
 
   // Update HUD text
   document.getElementById('hud-time').textContent = timeSec.toFixed(1);
-  document.getElementById('pb-current').textContent = `${timeSec.toFixed(1)}s`;
+  const pbCur = document.getElementById('pb-current');
+  if (pbCur) pbCur.textContent = `${timeSec.toFixed(1)}s`;
   document.getElementById('hud-cp').textContent = `${passedSet.size}`;
   document.getElementById('hud-pos').textContent = `${pos.x.toFixed(2)}, ${pos.y.toFixed(2)}, ${pos.z.toFixed(2)}`;
-  document.getElementById('timeline').value = Math.round(progress * 1000);
+  const tl = document.getElementById('timeline');
+  if (tl) tl.value = Math.round(progress * 1000);
 
   if (nextStop) {
     const markerPos = new THREE.Vector3(...nextStop.cfg.position);
@@ -819,11 +822,14 @@ function wireEvents() {
     });
   }
 
-  document.getElementById('timeline').addEventListener('input', (e) => {
-    const frac = Number(e.target.value) / 1000;
-    state.elapsed = frac * state.route.run.duration;
-    updateSimulationAt(state.elapsed);
-  });
+  const timelineEl = document.getElementById('timeline');
+  if (timelineEl) {
+    timelineEl.addEventListener('input', (e) => {
+      const frac = Number(e.target.value) / 1000;
+      state.elapsed = frac * state.route.run.duration;
+      updateSimulationAt(state.elapsed);
+    });
+  }
 
   document.querySelectorAll('.speed-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

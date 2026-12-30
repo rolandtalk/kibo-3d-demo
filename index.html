@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0b2545" />
-  <link rel="stylesheet" href="./styles.css?v=20261230y" />
+  <link rel="stylesheet" href="./styles.css?v=20261230z" />
   <script type="importmap">
     {
       "imports": {
@@ -180,25 +180,15 @@
     </div>
   </aside>
 
-  <!-- Bottom Playback Bar -->
+  <!-- Compact Bottom-center Playback Pill (Play/Pause + 1x / 4x / 16x) -->
   <footer class="playback-bar">
     <div class="pb-buttons">
       <button id="btn-play" class="pb-btn primary" title="Play / Pause">⏸ 暫停</button>
     </div>
 
-    <div class="scrubber-wrap">
-      <input id="timeline" type="range" min="0" max="1000" value="0" />
-      <div class="scrubber-meta">
-        <span id="pb-current">0.0s</span>
-        <span data-i18n="scrubberHint">路徑為依海報成績示意重建・AR 標記與 SafeArea 為官方真實座標</span>
-        <span id="pb-duration">139.0s</span>
-      </div>
-    </div>
-
-    <div class="speed-group" aria-label="播放速度">
+    <div class="speed-group" aria-label="Playback Speed">
       <button class="speed-btn" data-speed="1">1×</button>
       <button class="speed-btn active" data-speed="4">4×</button>
-      <button class="speed-btn" data-speed="8">8×</button>
       <button class="speed-btn" data-speed="16">16×</button>
     </div>
   </footer>
@@ -471,6 +461,6 @@
     <p>正在載入 Kibo 實驗艙與官方 AR 標記貼圖...</p>
   </div>
 
-  <script type="module" src="./app.js?v=20261230y"></script>
+  <script type="module" src="./app.js?v=20261230z"></script>
 </body>
 </html>

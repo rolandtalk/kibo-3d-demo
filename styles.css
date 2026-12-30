@@ -624,21 +624,21 @@ html[lang="en"] .nav-pad.collapsed .nav-pad-title {
   transform: scale(0.96);
 }
 
-/* Playback Bar */
+/* Compact Floating Playback Pill */
 .playback-bar {
   position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
-  z-index: 10;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 14px;
+  z-index: 12;
   background: var(--navy-glass);
   border: 1px solid var(--border);
   backdrop-filter: blur(14px);
-  border-radius: var(--radius);
-  padding: 10px 14px;
+  border-radius: 999px;
+  padding: 6px 10px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
 }
 
@@ -1714,9 +1714,23 @@ body.panel-is-collapsed .fab-group {
     left: 0;
   }
 
-  /* Hide bottom playback bar on compact/phone viewports to maximize 3D viewing space */
+  /* Keep compact Play/Pause + 1x/4x/16x pill visible on phones too */
   .playback-bar {
-    display: none;
+    display: flex;
+    bottom: 12px;
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .pb-btn {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+  .speed-btn {
+    font-size: 10.5px;
+    padding: 3px 7px;
+  }
+  .speed-group {
+    display: flex;
   }
   .panel.telemetry {
     top: 64px;
@@ -1757,6 +1771,6 @@ body.panel-is-collapsed .fab-group {
     transform-origin: bottom left;
   }
   .speed-group {
-    display: none;
+    display: flex;
   }
 }
