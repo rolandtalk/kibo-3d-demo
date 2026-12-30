@@ -776,8 +776,8 @@ function getOverviewPreset() {
   if (aspect < 1) {
     return { pos: new THREE.Vector3(0.0, 2.2, -17.5), target: new THREE.Vector3(0.0, 0.0, 0.0) };
   }
-  // Hero low-angle upward perspective & bold ratio matching user's exact preferred screenshot
-  return { pos: new THREE.Vector3(1.95, -1.25, -5.6), target: new THREE.Vector3(-0.22, 0.28, 0.0) };
+  // Hero low-angle upward perspective, centered horizontally with equal margins left/right
+  return { pos: new THREE.Vector3(2.25, -1.25, -6.2), target: new THREE.Vector3(0.32, 0.24, 0.0) };
 }
 
 function setCameraPreset(mode) {
