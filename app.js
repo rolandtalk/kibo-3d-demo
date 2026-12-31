@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { initPropulsionLab } from './propulsion-lab.js?v=20261230m';
-import { initI18n, t } from './i18n.js?v=20261230v';
+import { initI18n, t } from './i18n.js?v=20261231a';
 
 // Illustrative flight routes mapped onto the official Kibo-RPC 7th AR marker coordinates.
-// Durations and checkpoint counts match the Yongqing High School poster findings.
+// Durations and checkpoint counts match the Yung Ching Senior High School poster findings.
 const RUNS = {
   run253: {
     id: 'run253',
